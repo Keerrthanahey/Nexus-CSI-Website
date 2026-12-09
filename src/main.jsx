@@ -192,7 +192,10 @@ function App() {
             <div className="stats-heading"><span className="eyebrow"><span className="eyebrow-line" /> A COMMUNITY IN MOTION</span><p>Small beginnings.<br /><em>Meaningful momentum.</em></p></div>
             <div className="stats-grid">{stats.map((stat, i) => <motion.div className="stat" key={stat.label} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .7 }} transition={{ delay: i * .1, duration: .55 }}><div className="stat-number"><Counter value={stat.value} suffix={stat.suffix} /></div><div className="stat-label">{stat.label}</div></motion.div>)}</div>
           </div>
+          <p className="stats-note">Impact counters are placeholders — replace them with verified chapter figures before publishing.</p>
         </section>
+
+        <GradientDivider tone="light" />
 
         <section className="community-section section-pad" id="community">
           <div className="section-shell">
