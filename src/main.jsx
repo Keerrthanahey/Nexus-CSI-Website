@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Component, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Spline from "@splinetool/react-spline";
 import Tilt from "react-parallax-tilt";
@@ -9,10 +9,10 @@ import "./styles.css";
 const SPLINE_SCENE = "https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode";
 
 const stats = [
-  { value: 120, suffix: "+", label: "Curious minds" },
-  { value: 18, suffix: "+", label: "Events hosted" },
-  { value: 6, suffix: "", label: "Creative domains" },
-  { value: 1, suffix: "", label: "Shared community" }
+  { value: 0, suffix: "+", label: "Members · update figure" },
+  { value: 0, suffix: "+", label: "Events · update figure" },
+  { value: 0, suffix: "+", label: "Workshops · update figure" },
+  { value: 0, suffix: "", label: "Years · update figure" }
 ];
 
 const departments = [
@@ -23,6 +23,13 @@ const departments = [
   ["05", "Operations", "Bring plans to life with considered logistics, reliable systems and a culture of getting things done.", "05 / EXECUTION"],
   ["06", "Media", "Capture the moments, tell the stories and build a distinct voice for everything the society creates.", "06 / STORYTELLING"]
 ];
+
+class SplineBoundary extends Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch() {}
+  render() { return this.state.failed ? null : this.props.children; }
+}
 
 function ParticleField() {
   const canvasRef = useRef(null);
@@ -103,15 +110,6 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [splineReady, setSplineReady] = useState(false);
-  const sceneTiltX = useSpring(0, { stiffness: 120, damping: 18 });
-  const sceneTiltY = useSpring(0, { stiffness: 120, damping: 18 });
-  const moveScene = e => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    sceneTiltX.set(((e.clientY - rect.top) / rect.height - .5) * -9);
-    sceneTiltY.set(((e.clientX - rect.left) / rect.width - .5) * 9);
-  };
-  const resetScene = () => { sceneTiltX.set(0); sceneTiltY.set(0); };
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -126,14 +124,15 @@ function App() {
       <div className="topline" />
       <header className={`glass-nav ${scrolled ? "is-scrolled" : ""}`}>
         <a className="brand" href="#home" onClick={closeMenu}>
-          <span className="brand-mark">S</span>
-          <span className="brand-copy"><strong>THE SOCIETY</strong><small>Knowledge · Craft · Community</small></span>
+          <span className="brand-mark">C</span>
+          <span className="brand-copy"><strong>CSI · VIT CHENNAI</strong><small>Curiosity · Code · Community</small></span>
         </a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#story" onClick={closeMenu}>Our story</a>
-          <a href="#events" onClick={closeMenu}>Gatherings</a>
-          <a href="#domains" onClick={closeMenu}>Departments</a>
-          <a href="#people" onClick={closeMenu}>The committee</a>
+          <a href="#story" onClick={closeMenu}>About</a>
+          <a href="#work" onClick={closeMenu}>What we do</a>
+          <a href="#events" onClick={closeMenu}>Events</a>
+          <a href="#domains" onClick={closeMenu}>Domains</a>
+          <a href="#people" onClick={closeMenu}>Council</a>
         </nav>
         <a className="nav-join" href="#join">Become a member <ArrowUpRight size={14} /></a>
         <button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
@@ -145,11 +144,11 @@ function App() {
           <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
           <div className="hero-grid">
             <motion.div className="hero-copy" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, ease: [.2,.7,.2,1] }}>
-              <div className="eyebrow"><span className="eyebrow-line" /> AN INDEPENDENT STUDENT SOCIETY · EST. 20XX</div>
-              <h1>Ideas deserve<br />a place to <em>become.</em></h1>
-              <p>A meeting place for curious minds, thoughtful makers and people who believe the best work is built together.</p>
+              <div className="eyebrow"><span className="eyebrow-line" /> COMPUTER SOCIETY OF INDIA · VIT CHENNAI</div>
+              <h1>Curiosity finds<br />its <em>community.</em></h1>
+              <p>A student community exploring technology through hackathons, workshops, competitions and projects — where ideas move from conversation to creation.</p>
               <div className="hero-actions"><a className="button button-gold" href="#story">Explore the society <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Discover our work <ArrowDownRight size={15} /></a></div>
-              <div className="hero-footnote"><span className="tiny-star">✳</span> A tradition of curiosity. A future made together.</div>
+              <div className="hero-footnote"><span className="tiny-star">✳</span> Learn boldly. Build thoughtfully. Grow together.</div>
             </motion.div>
             <motion.div className="spline-stage" onPointerMove={moveScene} onPointerLeave={resetScene} style={{ rotateX: sceneTiltX, rotateY: sceneTiltY, transformPerspective: 1000 }} initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
               <div className="orb-ring ring-a" /><div className="orb-ring ring-b" />
@@ -158,7 +157,7 @@ function App() {
               <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> INTERACTIVE OBJECT / 001</div>
             </motion.div>
           </div>
-          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>CHENNAI · INDIA</span></div>
+          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>VIT CHENNAI · INDIA</span></div>
         </section>
 
         <GradientDivider tone="dark" />
@@ -170,10 +169,10 @@ function App() {
               <div className="story-stamp"><Sparkles size={18} /><span>Curiosity<br />in motion</span></div>
             </motion.div>
             <motion.div className="story-content" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}>
-              <div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 01 / THE STORY</div>
-              <h2>Old-world soul.<br /><em>Future-facing</em> minds.</h2>
-              <p className="lead">A society shaped by ideas, strengthened by people and always in pursuit of what comes next.</p>
-              <p className="body-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed neque dignissim consequat. This space is reserved for the club's history, mission and the values that bring its members together.</p>
+              <div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 01 / THE CHAPTER</div>
+              <h2>A legacy of learning.<br /><em>A future of making.</em></h2>
+              <p className="lead">A student-led community for people who are curious about computing, technology and the possibilities they can create.</p>
+              <p className="body-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed neque dignissim consequat. From learning the fundamentals to exploring emerging technologies, CSI creates opportunities to experiment, collaborate and share knowledge. Replace this copy with the chapter’s approved history and mission.</p>
               <a className="underlined-link" href="#domains">A little more about us <ArrowUpRight size={15} /></a>
             </motion.div>
           </div>
