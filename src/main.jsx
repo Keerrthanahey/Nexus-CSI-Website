@@ -125,8 +125,8 @@ function App() {
       <div className="topline" />
       <header className={`glass-nav ${scrolled ? "is-scrolled" : ""}`}>
         <a className="brand" href="#home" onClick={closeMenu}>
-          <span className="brand-mark">V</span>
-          <span className="brand-copy"><strong>THE COLLECTIVE</strong><small>Curiosity · Craft · Community</small></span>
+          <span className="brand-mark">A</span>
+          <span className="brand-copy"><strong>THE ARCANA</strong><small>Victorian · Celestial · Creative</small></span>
         </a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#story" onClick={closeMenu}>About</a>
@@ -180,13 +180,10 @@ function App() {
           </div>
         </section>
 
-        <section className="what-section section-pad" id="work">
-          <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 02 / WHAT WE DO</div><h2>Learn together.<br /><em>Make an impact.</em></h2></div><p>From fast-paced builds to focused learning sessions, every initiative is an invitation to try something new.</p></div>
-            <div className="what-grid">
-              {[["01","Hackathons","Bring a team, solve a challenge and turn a bold idea into a working prototype.","⌘"],["02","Workshops","Build practical skills through guided sessions, demos and hands-on learning.","✳"],["03","Competitions","Challenge yourself, test your knowledge and learn through friendly competition.","◇"],["04","Community","Find mentors, collaborators and peers who make learning a shared experience.","↗"]].map((item,i)=><motion.article className="what-card" key={item[0]} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}}><span className="what-number">{item[0]} / INITIATIVE</span><span className="what-icon">{item[3]}</span><h3>{item[1]}</h3><p>{item[2]}</p><a href="#events">Discover more <ArrowUpRight size={14}/></a></motion.article>)}
-            </div>
-          </div>
+        <section className="why-section section-pad" id="work">
+          <div className="why-moon moon-left"><span>✦</span></div>
+          <div className="why-copy"><div className="eyebrow"><span className="eyebrow-line" /> THE ART OF THE EXTRAORDINARY</div><h2>Why <em>us?</em></h2><p>We create worlds where curiosity becomes craft, where every question opens a door and every collaboration leaves a mark. Step beyond the ordinary and discover what we can create together.</p><span className="why-seal">✧ &nbsp; EST. IN WONDER &nbsp; ✧</span></div>
+          <div className="why-moon moon-right"><span>✦</span></div>
         </section>
 
         <section className="stats-section">
@@ -261,7 +258,7 @@ function App() {
       <GradientDivider tone="dark" />
       <footer className="footer">
         <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">V</span><span className="brand-copy"><strong>THE COLLECTIVE</strong><small>Curiosity · Craft · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
-        <div className="footer-bottom"><span>© 20XX THE COLLECTIVE. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
+        <div className="footer-bottom"><span>© 20XX THE ARCANA. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
       </footer>
     </div>
   );
