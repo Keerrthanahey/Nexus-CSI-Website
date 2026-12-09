@@ -150,10 +150,10 @@ function App() {
               <div className="hero-actions"><a className="button button-gold" href="#story">Explore the society <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Discover our work <ArrowDownRight size={15} /></a></div>
               <div className="hero-footnote"><span className="tiny-star">✳</span> Learn boldly. Build thoughtfully. Grow together.</div>
             </motion.div>
-            <motion.div className="spline-stage" onPointerMove={moveScene} onPointerLeave={resetScene} style={{ rotateX: sceneTiltX, rotateY: sceneTiltY, transformPerspective: 1000 }} initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
+            <motion.div className="spline-stage" initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
               <div className="orb-ring ring-a" /><div className="orb-ring ring-b" />
               <div className="spline-fallback"><div className="fallback-orb"><span>✳</span></div></div>
-              <Spline scene={SPLINE_SCENE} onLoad={() => setSplineReady(true)} />
+              <SplineBoundary><Spline scene={SPLINE_SCENE} onLoad={() => setSplineReady(true)} /></SplineBoundary>
               <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> INTERACTIVE OBJECT / 001</div>
             </motion.div>
           </div>
@@ -178,6 +178,15 @@ function App() {
           </div>
         </section>
 
+        <section className="what-section section-pad" id="work">
+          <div className="section-shell">
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 02 / WHAT WE DO</div><h2>Learn together.<br /><em>Make an impact.</em></h2></div><p>From fast-paced builds to focused learning sessions, every initiative is an invitation to try something new.</p></div>
+            <div className="what-grid">
+              {[["01","Hackathons","Bring a team, solve a challenge and turn a bold idea into a working prototype.","⌘"],["02","Workshops","Build practical skills through guided sessions, demos and hands-on learning.","✳"],["03","Competitions","Challenge yourself, test your knowledge and learn through friendly competition.","◇"],["04","Community","Find mentors, collaborators and peers who make learning a shared experience.","↗"]].map((item,i)=><motion.article className="what-card" key={item[0]} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.08}}><span className="what-number">{item[0]} / INITIATIVE</span><span className="what-icon">{item[3]}</span><h3>{item[1]}</h3><p>{item[2]}</p><a href="#events">Discover more <ArrowUpRight size={14}/></a></motion.article>)}
+            </div>
+          </div>
+        </section>
+
         <section className="stats-section">
           <div className="stats-shell">
             <div className="stats-heading"><span className="eyebrow"><span className="eyebrow-line" /> A COMMUNITY IN MOTION</span><p>Small beginnings.<br /><em>Meaningful momentum.</em></p></div>
@@ -185,11 +194,22 @@ function App() {
           </div>
         </section>
 
+        <section className="community-section section-pad" id="community">
+          <div className="section-shell">
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 03 / THE COMMUNITY</div><h2>More than events.<br /><em>Moments that connect.</em></h2></div><p>A glimpse into the people, ideas and shared experiences behind the chapter. Replace sample imagery with approved event photographs.</p></div>
+            <div className="community-gallery">
+              <div className="community-photo photo-one"><span>01 / LEARN</span></div>
+              <div className="community-photo photo-two"><span>02 / BUILD</span></div>
+              <div className="community-photo photo-three"><span>03 / CONNECT</span></div>
+            </div>
+          </div>
+        </section>
+
         <GradientDivider tone="light" />
 
         <section className="events-section section-pad" id="events">
           <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 02 / THE CALENDAR</div><h2>Gatherings &amp; <em>experiences.</em></h2></div><p>Talks, workshops and moments that turn a group of people into a community. Replace these placeholders with confirmed club events.</p></div>
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 04 / THE CALENDAR</div><h2>Gatherings &amp; <em>experiences.</em></h2></div><p>Talks, workshops and moments that turn a group of people into a community. Replace these placeholders with confirmed club events.</p></div>
             <div className="event-grid">
               {[["01","MONTH · DAY, 20XX","The Founders' Lecture","A flagship talk bringing fresh perspectives and ambitious ideas into one room."],["02","MONTH · DAY, 20XX","Workshop & Atelier","A hands-on session to experiment, learn a new skill and make something together."],["03","MONTH · DAY, 20XX","Annual Assembly","A celebration of the work, people and stories that shaped the year."]].map((event,i)=><motion.article className="event-card" key={event[0]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}><div className="event-top"><span>{event[0]}</span><ArrowUpRight size={17}/></div><small>{event[1]}</small><h3>{event[2]}</h3><p>{event[3]}</p></motion.article>)}
             </div>
@@ -198,9 +218,16 @@ function App() {
 
         <GradientDivider tone="light" />
 
+        <section className="feature-section section-pad">
+          <div className="section-shell feature-layout">
+            <div className="feature-visual"><div className="feature-emblem">CSI<span>✳</span></div><span className="feature-label">THE CHAPTER EXPERIENCE / 001</span></div>
+            <div className="feature-copy"><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> A SPACE TO EXPLORE</div><h2>One chapter.<br /><em>Many possibilities.</em></h2><p>Discover opportunities to learn, participate and contribute. From your first workshop to your next big build, there is always something new to explore.</p><a className="underlined-link" href="#join">Find your place in CSI <ArrowUpRight size={15}/></a></div>
+          </div>
+        </section>
+
         <section className="domains-section section-pad" id="domains">
           <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 03 / OUR WORK</div><h2>Different minds.<br /><em>One direction.</em></h2></div><p>Explore the teams, disciplines and creative corners that make the society what it is. Hover or move across each card to feel the depth.</p></div>
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 05 / OUR WORK</div><h2>Different minds.<br /><em>One direction.</em></h2></div><p>Explore the teams, disciplines and creative corners that make the society what it is. Hover or move across each card to feel the depth.</p></div>
             <div className="domain-grid">{departments.map((d,i)=><Tilt key={d[0]} tiltMaxAngleX={7} tiltMaxAngleY={7} perspective={950} scale={1.025} transitionSpeed={650} glareEnable glareMaxOpacity={.13} glareColor="#d6b175" glarePosition="all" className="tilt-wrap"><motion.article className="domain-card" initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07 }}><div className="domain-meta"><span>{d[0]}</span><span>{d[3]}</span></div><div className="domain-symbol">{["⌘","✳","⌕","↗","◇","◌"][i]}</div><h3>{d[1]}</h3><p>{d[2]}</p><div className="domain-bottom"><span>EXPLORE DOMAIN</span><ArrowUpRight size={16}/></div></motion.article></Tilt>)}</div>
           </div>
         </section>
@@ -209,9 +236,13 @@ function App() {
 
         <GradientDivider tone="dark" />
 
+        <section className="advisors-section section-pad">
+          <div className="section-shell advisor-layout"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 06 / GUIDANCE & MENTORSHIP</div><h2>Great ideas grow<br />with <em>guidance.</em></h2><p>Introduce your faculty advisors and mentors here. Add their approved names, designations and portraits before the site goes public.</p></div><div className="advisor-placeholder"><span>FACULTY ADVISOR</span><strong>Name &amp; Designation</strong><small>Portrait placeholder · replace with approved image</small></div></div>
+        </section>
+
         <section className="people-section section-pad" id="people">
           <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 04 / THE PEOPLE</div><h2>Good work begins<br />with <em>good people.</em></h2></div><p>Meet the people who help shape the society. Replace the portrait and role placeholders with approved committee details.</p></div>
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 07 / THE PEOPLE</div><h2>Good work begins<br />with <em>good people.</em></h2></div><p>Meet the people who help shape the society. Replace the portrait and role placeholders with approved committee details.</p></div>
             <div className="people-grid">{[["PRESIDENT / CHAIRPERSON","Member Name","01"],["SECRETARY","Member Name","02"],["TECHNICAL LEAD","Member Name","03"]].map((p,i)=><motion.article className="person-card" key={p[2]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i*.1 }}><div className={`person-image person-${i+1}`}><span>PORTRAIT / 0{p[2]}</span></div><div className="person-info"><div><h3>{p[1]}</h3><p>{p[0]}</p></div><ArrowUpRight size={18}/></div></motion.article>)}</div>
           </div>
         </section>
@@ -224,8 +255,8 @@ function App() {
 
       <GradientDivider tone="dark" />
       <footer className="footer">
-        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">S</span><span className="brand-copy"><strong>THE SOCIETY</strong><small>Knowledge · Craft · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
-        <div className="footer-bottom"><span>© 20XX THE SOCIETY. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
+        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">C</span><span className="brand-copy"><strong>CSI · VIT CHENNAI</strong><small>Curiosity · Code · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
+        <div className="footer-bottom"><span>© 20XX CSI VIT CHENNAI. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
       </footer>
     </>
   );
