@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Spline from "@splinetool/react-spline";
 import Tilt from "react-parallax-tilt";
-import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Menu, X, Sparkles, ArrowRight, Instagram, Linkedin, Mail } from "lucide-react";
 import "./styles.css";
 
@@ -84,24 +84,15 @@ function ParticleField() {
 function Counter({ value, suffix }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: .65 });
-  const [count, setCount] = useState(0);
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, latest => Math.round(latest));
+  const display = useTransform(rounded, latest => String(latest).padStart(Number(value) < 10 ? 2 : 1, "0") + suffix);
   useEffect(() => {
     if (!inView) return;
-    const controls = { start: 0, end: Number(value) };
-    const duration = 1450;
-    let startTime;
-    let frame;
-    const tick = time => {
-      if (!startTime) startTime = time;
-      const progress = Math.min((time - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 4);
-      setCount(Math.round(controls.start + (controls.end - controls.start) * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
-  return <span ref={ref}>{String(count).padStart(Number(value) < 10 ? 2 : 1, "0")}{suffix}</span>;
+    const controls = animate(count, Number(value), { duration: 1.45, ease: [0.16, 1, 0.3, 1] });
+    return controls.stop;
+  }, [inView, value, count]);
+  return <motion.span ref={ref}>{display}</motion.span>;
 }
 
 function GradientDivider({ tone = "light" }) {
