@@ -110,6 +110,7 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [splineReady, setSplineReady] = useState(false);
+  const [theme, setTheme] = useState("arcana");
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -120,7 +121,7 @@ function App() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <>
+    <div className={"site-shell theme-" + theme}>
       <div className="topline" />
       <header className={`glass-nav ${scrolled ? "is-scrolled" : ""}`}>
         <a className="brand" href="#home" onClick={closeMenu}>
@@ -134,7 +135,8 @@ function App() {
           <a href="#domains" onClick={closeMenu}>Domains</a>
           <a href="#people" onClick={closeMenu}>Council</a>
         </nav>
-        <a className="nav-join" href="#join">Become a member <ArrowUpRight size={14} /></a>
+        <button className="theme-switch" onClick={() => setTheme(v => v === "arcana" ? "victorian" : "arcana")} aria-label="Switch visual theme"><span className="theme-switch-icon">✧</span><span>{theme === "arcana" ? "VICTORIAN" : "ARCANA"}</span></button>
+        <a className="nav-join" href="#join">Enter the circle <ArrowUpRight size={14} /></a>
         <button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
       </header>
 
@@ -144,20 +146,20 @@ function App() {
           <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
           <div className="hero-grid">
             <motion.div className="hero-copy" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, ease: [.2,.7,.2,1] }}>
-              <div className="eyebrow"><span className="eyebrow-line" /> AN INDEPENDENT CREATIVE COLLECTIVE</div>
-              <h1>Curiosity finds<br />its <em>community.</em></h1>
-              <p>A student community exploring technology through hackathons, workshops, competitions and projects — where ideas move from conversation to creation.</p>
-              <div className="hero-actions"><a className="button button-gold" href="#story">Explore the society <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Discover our work <ArrowDownRight size={15} /></a></div>
-              <div className="hero-footnote"><span className="tiny-star">✳</span> Learn boldly. Build thoughtfully. Grow together.</div>
+              <div className="eyebrow"><span className="eyebrow-line" /> AN ENCHANTED WORLD OF IDEAS</div>
+              <h1>Enter the<br /><em>Arcana.</em></h1>
+              <p>A world shaped by imagination, discovery and the art of making extraordinary things together.</p>
+              <div className="hero-actions"><a className="button button-gold" href="#story">Discover the story <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Explore the quests <ArrowDownRight size={15} /></a></div>
+              <div className="hero-footnote"><span className="tiny-star">✳</span> A meeting of Victorian elegance and celestial mystery.</div>
             </motion.div>
             <motion.div className="spline-stage" initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
               <div className="orb-ring ring-a" /><div className="orb-ring ring-b" />
               <div className="spline-fallback"><div className="fallback-orb"><span>✳</span></div></div>
               <SplineBoundary><Spline scene={SPLINE_SCENE} onLoad={() => setSplineReady(true)} /></SplineBoundary>
-              <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> INTERACTIVE OBJECT / 001</div>
+              <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> THE CELESTIAL RELIC / 001</div>
             </motion.div>
           </div>
-          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>A PLACE FOR IDEAS</span></div>
+          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>EST. IN WONDER · VOL. I</span></div>
         </section>
 
         <GradientDivider tone="dark" />
@@ -199,7 +201,7 @@ function App() {
 
         <section className="community-section section-pad" id="community">
           <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 03 / THE COMMUNITY</div><h2>More than events.<br /><em>Moments that connect.</em></h2></div><p>A glimpse into the people, ideas and shared experiences behind the chapter. Replace sample imagery with approved event photographs.</p></div>
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 02 / THE GALLERY</div><h2>Fragments of<br /><em>another world.</em></h2></div><p>Explore the places, people and moments that give this world its character.</p></div>
             <div className="community-gallery">
               <div className="community-photo photo-one"><span>01 / LEARN</span></div>
               <div className="community-photo photo-two"><span>02 / BUILD</span></div>
@@ -212,7 +214,7 @@ function App() {
 
         <section className="events-section section-pad" id="events">
           <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 04 / THE CALENDAR</div><h2>Gatherings &amp; <em>experiences.</em></h2></div><p>Talks, workshops and moments that turn a group of people into a community. Replace these placeholders with confirmed club events.</p></div>
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 03 / THE QUEST LOG</div><h2>Schedule of <em>quests.</em></h2></div><p>A calendar of gatherings, discoveries and experiences. Replace the sample dates with your confirmed schedule.</p></div>
             <div className="event-grid">
               {[["01","MONTH · DAY, 20XX","The Founders' Lecture","A flagship talk bringing fresh perspectives and ambitious ideas into one room."],["02","MONTH · DAY, 20XX","Workshop & Atelier","A hands-on session to experiment, learn a new skill and make something together."],["03","MONTH · DAY, 20XX","Annual Assembly","A celebration of the work, people and stories that shaped the year."]].map((event,i)=><motion.article className="event-card" key={event[0]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}><div className="event-top"><span>{event[0]}</span><ArrowUpRight size={17}/></div><small>{event[1]}</small><h3>{event[2]}</h3><p>{event[3]}</p></motion.article>)}
             </div>
@@ -230,7 +232,7 @@ function App() {
 
         <section className="domains-section section-pad" id="domains">
           <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 05 / OUR WORK</div><h2>Different minds.<br /><em>One direction.</em></h2></div><p>Explore the teams, disciplines and creative corners that make the society what it is. Hover or move across each card to feel the depth.</p></div>
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 04 / THE REALMS</div><h2>Choose your<br /><em>discipline.</em></h2></div><p>Explore the different realms of this collective. Each discipline brings its own craft, perspective and possibilities.</p></div>
             <div className="domain-grid">{departments.map((d,i)=><Tilt key={d[0]} tiltMaxAngleX={7} tiltMaxAngleY={7} perspective={950} scale={1.025} transitionSpeed={650} glareEnable glareMaxOpacity={.13} glareColor="#d6b175" glarePosition="all" className="tilt-wrap"><motion.article className="domain-card" initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07 }}><div className="domain-meta"><span>{d[0]}</span><span>{d[3]}</span></div><div className="domain-symbol">{["⌘","✳","⌕","↗","◇","◌"][i]}</div><h3>{d[1]}</h3><p>{d[2]}</p><div className="domain-bottom"><span>EXPLORE DOMAIN</span><ArrowUpRight size={16}/></div></motion.article></Tilt>)}</div>
           </div>
         </section>
@@ -261,7 +263,7 @@ function App() {
         <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">V</span><span className="brand-copy"><strong>THE COLLECTIVE</strong><small>Curiosity · Craft · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
         <div className="footer-bottom"><span>© 20XX THE COLLECTIVE. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
       </footer>
-    </>
+    </div>
   );
 }
 
