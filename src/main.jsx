@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Spline from "@splinetool/react-spline";
 import Tilt from "react-parallax-tilt";
-import { animate, motion, useInView, useMotionValue, useTransform } from "framer-motion";
+import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Menu, X, Sparkles, ArrowRight, Instagram, Linkedin, Mail } from "lucide-react";
 import "./styles.css";
 
@@ -103,6 +103,14 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [splineReady, setSplineReady] = useState(false);
+  const sceneTiltX = useSpring(0, { stiffness: 120, damping: 18 });
+  const sceneTiltY = useSpring(0, { stiffness: 120, damping: 18 });
+  const moveScene = e => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    sceneTiltX.set(((e.clientY - rect.top) / rect.height - .5) * -9);
+    sceneTiltY.set(((e.clientX - rect.left) / rect.width - .5) * 9);
+  };
+  const resetScene = () => { sceneTiltX.set(0); sceneTiltY.set(0); };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -143,7 +151,7 @@ function App() {
               <div className="hero-actions"><a className="button button-gold" href="#story">Explore the society <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Discover our work <ArrowDownRight size={15} /></a></div>
               <div className="hero-footnote"><span className="tiny-star">✳</span> A tradition of curiosity. A future made together.</div>
             </motion.div>
-            <motion.div className="spline-stage" initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
+            <motion.div className="spline-stage" onPointerMove={moveScene} onPointerLeave={resetScene} style={{ rotateX: sceneTiltX, rotateY: sceneTiltY, transformPerspective: 1000 }} initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
               <div className="orb-ring ring-a" /><div className="orb-ring ring-b" />
               <div className="spline-fallback"><div className="fallback-orb"><span>✳</span></div></div>
               <Spline scene={SPLINE_SCENE} onLoad={() => setSplineReady(true)} />
