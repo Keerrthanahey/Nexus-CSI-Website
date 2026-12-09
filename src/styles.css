@@ -18,3 +18,20 @@
 @media(max-width:950px){.theme-switch{font-size:7px;padding:9px 8px}.theme-arcana .spline-stage{width:70vw;opacity:.48}.moon-left{left:3%}.moon-right{right:3%}}
 @media(max-width:720px){.theme-switch{margin-left:auto}.theme-arcana .hero{min-height:790px}.theme-arcana .hero-grid{min-height:600px}.theme-arcana .hero h1{font-size:clamp(76px,18vw,130px)}.theme-arcana .spline-stage{top:160px;width:100%;height:520px;opacity:.42}.theme-arcana .hero-copy{padding-top:170px}.why-section{min-height:410px;padding-left:20%;padding-right:20%}.why-moon{transform:scale(.42)}.moon-left{left:-25px}.moon-right{right:-25px}.nav-join{display:none}}
 @media(max-width:480px){.theme-switch{font-size:6px;gap:4px;padding:8px 6px}.theme-switch-icon{font-size:12px}.theme-arcana .hero h1{font-size:76px}.theme-arcana .hero-copy>p{font-size:14px}.why-section{padding-left:15%;padding-right:15%}.why-copy p{font-size:12px}}
+
+/* Final composition refinements */
+.theme-arcana .spline-stage{pointer-events:auto}
+.theme-arcana .event-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-arcana .event-card{min-height:150px;padding:17px 18px 18px 112px;position:relative;background:linear-gradient(90deg,rgba(35,12,6,.95),rgba(25,7,3,.98));border-color:rgba(224,165,91,.18)}
+.theme-arcana .event-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:96px;background:linear-gradient(0deg,rgba(20,7,3,.2),rgba(20,7,3,.15)),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80") center/cover;filter:sepia(.8) saturate(.65)}
+.theme-arcana .event-card:nth-child(2):before{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=400&q=80")}
+.theme-arcana .event-card:nth-child(3):before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80")}
+.theme-arcana .event-card small{margin:7px 0 8px}.theme-arcana .event-card h3{font-size:21px;margin-bottom:5px}.theme-arcana .event-card p{font-size:9px;line-height:1.55}
+.theme-arcana .community-gallery{grid-template-columns:repeat(5,minmax(0,1fr));height:330px;border-top:1px solid rgba(226,169,96,.25);border-bottom:1px solid rgba(226,169,96,.25);gap:0}
+.theme-arcana .community-photo{border-right:1px solid rgba(226,169,96,.22);filter:sepia(.8) saturate(.55) contrast(1.08)}
+.theme-arcana .community-photo:first-child{grid-column:span 2}
+.theme-arcana .community-photo span{font-family:var(--serif);font-size:11px;letter-spacing:.08em;color:#efbd7c}
+.theme-arcana .domain-grid{gap:12px}.theme-arcana .domain-card{min-height:250px;border-radius:2px}
+.theme-arcana .quote-section{background:radial-gradient(ellipse at center,#351509,#120602 70%)}
+.theme-victorian .theme-switch{color:#e0bd82}
+@media(max-width:720px){.theme-arcana .event-grid{grid-template-columns:1fr}.theme-arcana .community-gallery{grid-template-columns:1fr 1fr;height:auto}.theme-arcana .community-photo{min-height:190px}.theme-arcana .community-photo:first-child{grid-column:1/-1}.theme-arcana .event-card{min-height:155px}}
