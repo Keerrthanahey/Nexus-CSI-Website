@@ -11,8 +11,8 @@ const SPLINE_SCENE = "https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splineco
 const stats = [
   { value: 120, suffix: "+", label: "Curious minds" },
   { value: 18, suffix: "+", label: "Events hosted" },
-  { value: 06, suffix: "", label: "Creative domains" },
-  { value: 01, suffix: "", label: "Shared community" }
+  { value: 6, suffix: "", label: "Creative domains" },
+  { value: 1, suffix: "", label: "Shared community" }
 ];
 
 const departments = [
