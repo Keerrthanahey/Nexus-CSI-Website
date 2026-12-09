@@ -1,0 +1,236 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import Spline from "@splinetool/react-spline";
+import Tilt from "react-parallax-tilt";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Menu, X, Sparkles, ArrowRight, Instagram, Linkedin, Mail } from "lucide-react";
+import "./styles.css";
+
+const SPLINE_SCENE = "https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode";
+
+const stats = [
+  { value: 120, suffix: "+", label: "Curious minds" },
+  { value: 18, suffix: "+", label: "Events hosted" },
+  { value: 06, suffix: "", label: "Creative domains" },
+  { value: 01, suffix: "", label: "Shared community" }
+];
+
+const departments = [
+  ["01", "Technology", "Build what comes next. Explore emerging tools, engineer solutions and turn ambitious ideas into working prototypes.", "01 / ENGINEERING"],
+  ["02", "Design", "Give ideas a visual language. Shape experiences through thoughtful interfaces, visual systems and creative direction.", "02 / CREATIVE"],
+  ["03", "Research", "Stay curious, ask better questions and turn exploration into insight through experiments and collaborative learning.", "03 / DISCOVERY"],
+  ["04", "Outreach", "Create meaningful connections with people, institutions and communities beyond the campus.", "04 / COMMUNITY"],
+  ["05", "Operations", "Bring plans to life with considered logistics, reliable systems and a culture of getting things done.", "05 / EXECUTION"],
+  ["06", "Media", "Capture the moments, tell the stories and build a distinct voice for everything the society creates.", "06 / STORYTELLING"]
+];
+
+function ParticleField() {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+    let width = 0, height = 0, raf = 0;
+    let particles = [];
+    const pointer = { x: -1000, y: -1000 };
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width; height = rect.height;
+      canvas.width = width * dpr; canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(100, Math.floor(width * height / 10500));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+        r: Math.random() * 1.5 + .5
+      }));
+    };
+    const move = e => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; };
+    const leave = () => { pointer.x = -1000; pointer.y = -1000; };
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach((p, i) => {
+        const dx = p.x - pointer.x, dy = p.y - pointer.y, dist = Math.hypot(dx, dy);
+        if (dist < 125 && dist > 0) {
+          const force = (125 - dist) / 125;
+          p.vx += (dx / dist) * force * .8;
+          p.vy += (dy / dist) * force * .8;
+        }
+        p.vx *= .985; p.vy *= .985;
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(214,177,117,.72)"; ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 92) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(214,177,117,${(1 - d / 92) * .13})`; ctx.lineWidth = .6; ctx.stroke();
+          }
+        }
+      });
+      raf = requestAnimationFrame(draw);
+    };
+    resize(); draw();
+    window.addEventListener("resize", resize);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerleave", leave);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerleave", leave); };
+  }, []);
+  return <canvas className="particle-canvas" ref={canvasRef} aria-hidden="true" />;
+}
+
+function Counter({ value, suffix }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: .65 });
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const controls = { start: 0, end: Number(value) };
+    const duration = 1450;
+    let startTime;
+    let frame;
+    const tick = time => {
+      if (!startTime) startTime = time;
+      const progress = Math.min((time - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      setCount(Math.round(controls.start + (controls.end - controls.start) * eased));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, value]);
+  return <span ref={ref}>{String(count).padStart(Number(value) < 10 ? 2 : 1, "0")}{suffix}</span>;
+}
+
+function GradientDivider({ tone = "light" }) {
+  return <div className={`gradient-divider ${tone}`} aria-hidden="true"><span /></div>;
+}
+
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [splineReady, setSplineReady] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <>
+      <div className="topline" />
+      <header className={`glass-nav ${scrolled ? "is-scrolled" : ""}`}>
+        <a className="brand" href="#home" onClick={closeMenu}>
+          <span className="brand-mark">S</span>
+          <span className="brand-copy"><strong>THE SOCIETY</strong><small>Knowledge · Craft · Community</small></span>
+        </a>
+        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+          <a href="#story" onClick={closeMenu}>Our story</a>
+          <a href="#events" onClick={closeMenu}>Gatherings</a>
+          <a href="#domains" onClick={closeMenu}>Departments</a>
+          <a href="#people" onClick={closeMenu}>The committee</a>
+        </nav>
+        <a className="nav-join" href="#join">Become a member <ArrowUpRight size={14} /></a>
+        <button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <ParticleField />
+          <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
+          <div className="hero-grid">
+            <motion.div className="hero-copy" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, ease: [.2,.7,.2,1] }}>
+              <div className="eyebrow"><span className="eyebrow-line" /> AN INDEPENDENT STUDENT SOCIETY · EST. 20XX</div>
+              <h1>Ideas deserve<br />a place to <em>become.</em></h1>
+              <p>A meeting place for curious minds, thoughtful makers and people who believe the best work is built together.</p>
+              <div className="hero-actions"><a className="button button-gold" href="#story">Explore the society <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Discover our work <ArrowDownRight size={15} /></a></div>
+              <div className="hero-footnote"><span className="tiny-star">✳</span> A tradition of curiosity. A future made together.</div>
+            </motion.div>
+            <motion.div className="spline-stage" initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
+              <div className="orb-ring ring-a" /><div className="orb-ring ring-b" />
+              <div className="spline-fallback"><div className="fallback-orb"><span>✳</span></div></div>
+              <Spline scene={SPLINE_SCENE} onLoad={() => setSplineReady(true)} />
+              <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> INTERACTIVE OBJECT / 001</div>
+            </motion.div>
+          </div>
+          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>CHENNAI · INDIA</span></div>
+        </section>
+
+        <GradientDivider tone="dark" />
+
+        <section className="story-section section-pad" id="story">
+          <div className="section-shell story-layout">
+            <motion.div className="story-visual" initial={{ opacity: 0, x: -35 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .75 }}>
+              <div className="story-image"><div className="image-frame" /><span className="image-index">FIG. 01 — THE COLLECTIVE</span></div>
+              <div className="story-stamp"><Sparkles size={18} /><span>Curiosity<br />in motion</span></div>
+            </motion.div>
+            <motion.div className="story-content" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}>
+              <div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 01 / THE STORY</div>
+              <h2>Old-world soul.<br /><em>Future-facing</em> minds.</h2>
+              <p className="lead">A society shaped by ideas, strengthened by people and always in pursuit of what comes next.</p>
+              <p className="body-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed neque dignissim consequat. This space is reserved for the club's history, mission and the values that bring its members together.</p>
+              <a className="underlined-link" href="#domains">A little more about us <ArrowUpRight size={15} /></a>
+            </motion.div>
+          </div>
+        </section>
+
+        <section className="stats-section">
+          <div className="stats-shell">
+            <div className="stats-heading"><span className="eyebrow"><span className="eyebrow-line" /> A COMMUNITY IN MOTION</span><p>Small beginnings.<br /><em>Meaningful momentum.</em></p></div>
+            <div className="stats-grid">{stats.map((stat, i) => <motion.div className="stat" key={stat.label} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .7 }} transition={{ delay: i * .1, duration: .55 }}><div className="stat-number"><Counter value={stat.value} suffix={stat.suffix} /></div><div className="stat-label">{stat.label}</div></motion.div>)}</div>
+          </div>
+        </section>
+
+        <GradientDivider tone="light" />
+
+        <section className="events-section section-pad" id="events">
+          <div className="section-shell">
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 02 / THE CALENDAR</div><h2>Gatherings &amp; <em>experiences.</em></h2></div><p>Talks, workshops and moments that turn a group of people into a community. Replace these placeholders with confirmed club events.</p></div>
+            <div className="event-grid">
+              {[["01","MONTH · DAY, 20XX","The Founders' Lecture","A flagship talk bringing fresh perspectives and ambitious ideas into one room."],["02","MONTH · DAY, 20XX","Workshop & Atelier","A hands-on session to experiment, learn a new skill and make something together."],["03","MONTH · DAY, 20XX","Annual Assembly","A celebration of the work, people and stories that shaped the year."]].map((event,i)=><motion.article className="event-card" key={event[0]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}><div className="event-top"><span>{event[0]}</span><ArrowUpRight size={17}/></div><small>{event[1]}</small><h3>{event[2]}</h3><p>{event[3]}</p></motion.article>)}
+            </div>
+          </div>
+        </section>
+
+        <GradientDivider tone="light" />
+
+        <section className="domains-section section-pad" id="domains">
+          <div className="section-shell">
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 03 / OUR WORK</div><h2>Different minds.<br /><em>One direction.</em></h2></div><p>Explore the teams, disciplines and creative corners that make the society what it is. Hover or move across each card to feel the depth.</p></div>
+            <div className="domain-grid">{departments.map((d,i)=><Tilt key={d[0]} tiltMaxAngleX={7} tiltMaxAngleY={7} perspective={950} scale={1.025} transitionSpeed={650} glareEnable glareMaxOpacity={.13} glareColor="#d6b175" glarePosition="all" className="tilt-wrap"><motion.article className="domain-card" initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07 }}><div className="domain-meta"><span>{d[0]}</span><span>{d[3]}</span></div><div className="domain-symbol">{["⌘","✳","⌕","↗","◇","◌"][i]}</div><h3>{d[1]}</h3><p>{d[2]}</p><div className="domain-bottom"><span>EXPLORE DOMAIN</span><ArrowUpRight size={16}/></div></motion.article></Tilt>)}</div>
+          </div>
+        </section>
+
+        <section className="quote-section"><div className="quote-orbit" /><motion.div className="quote-inner" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><span className="quote-mark">“</span><blockquote>Great things are done by a series of small things brought together.</blockquote><span className="quote-credit">A NOTE ON THE SPIRIT OF COLLABORATION</span></motion.div></section>
+
+        <GradientDivider tone="dark" />
+
+        <section className="people-section section-pad" id="people">
+          <div className="section-shell">
+            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 04 / THE PEOPLE</div><h2>Good work begins<br />with <em>good people.</em></h2></div><p>Meet the people who help shape the society. Replace the portrait and role placeholders with approved committee details.</p></div>
+            <div className="people-grid">{[["PRESIDENT / CHAIRPERSON","Member Name","01"],["SECRETARY","Member Name","02"],["TECHNICAL LEAD","Member Name","03"]].map((p,i)=><motion.article className="person-card" key={p[2]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i*.1 }}><div className={`person-image person-${i+1}`}><span>PORTRAIT / 0{p[2]}</span></div><div className="person-info"><div><h3>{p[1]}</h3><p>{p[0]}</p></div><ArrowUpRight size={18}/></div></motion.article>)}</div>
+          </div>
+        </section>
+
+        <section className="join-section" id="join">
+          <div className="join-glow" /><div className="join-content"><div className="eyebrow"><span className="eyebrow-line" /> 05 / JOIN THE CIRCLE</div><h2>Bring your curiosity.<br /><em>Find your people.</em></h2><p>Have an idea, a skill to share or simply the curiosity to begin? There is room for you here.</p><a className="button button-gold" href="mailto:club@example.com">Start a conversation <ArrowUpRight size={15}/></a></div>
+          <div className="join-orbit orbit-one"/><div className="join-orbit orbit-two"/>
+        </section>
+      </main>
+
+      <GradientDivider tone="dark" />
+      <footer className="footer">
+        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">S</span><span className="brand-copy"><strong>THE SOCIETY</strong><small>Knowledge · Craft · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
+        <div className="footer-bottom"><span>© 20XX THE SOCIETY. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
+      </footer>
+    </>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);
