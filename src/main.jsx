@@ -124,8 +124,8 @@ function App() {
       <div className="topline" />
       <header className={`glass-nav ${scrolled ? "is-scrolled" : ""}`}>
         <a className="brand" href="#home" onClick={closeMenu}>
-          <span className="brand-mark">C</span>
-          <span className="brand-copy"><strong>CSI · VIT CHENNAI</strong><small>Curiosity · Code · Community</small></span>
+          <span className="brand-mark">V</span>
+          <span className="brand-copy"><strong>THE COLLECTIVE</strong><small>Curiosity · Craft · Community</small></span>
         </a>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
           <a href="#story" onClick={closeMenu}>About</a>
@@ -144,7 +144,7 @@ function App() {
           <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
           <div className="hero-grid">
             <motion.div className="hero-copy" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, ease: [.2,.7,.2,1] }}>
-              <div className="eyebrow"><span className="eyebrow-line" /> COMPUTER SOCIETY OF INDIA · VIT CHENNAI</div>
+              <div className="eyebrow"><span className="eyebrow-line" /> AN INDEPENDENT CREATIVE COLLECTIVE</div>
               <h1>Curiosity finds<br />its <em>community.</em></h1>
               <p>A student community exploring technology through hackathons, workshops, competitions and projects — where ideas move from conversation to creation.</p>
               <div className="hero-actions"><a className="button button-gold" href="#story">Explore the society <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Discover our work <ArrowDownRight size={15} /></a></div>
@@ -157,7 +157,7 @@ function App() {
               <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> INTERACTIVE OBJECT / 001</div>
             </motion.div>
           </div>
-          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>VIT CHENNAI · INDIA</span></div>
+          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>A PLACE FOR IDEAS</span></div>
         </section>
 
         <GradientDivider tone="dark" />
@@ -169,10 +169,10 @@ function App() {
               <div className="story-stamp"><Sparkles size={18} /><span>Curiosity<br />in motion</span></div>
             </motion.div>
             <motion.div className="story-content" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}>
-              <div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 01 / THE CHAPTER</div>
+              <div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 01 / OUR STORY</div>
               <h2>A legacy of learning.<br /><em>A future of making.</em></h2>
               <p className="lead">A student-led community for people who are curious about computing, technology and the possibilities they can create.</p>
-              <p className="body-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed neque dignissim consequat. From learning the fundamentals to exploring emerging technologies, CSI creates opportunities to experiment, collaborate and share knowledge. Replace this copy with the chapter’s approved history and mission.</p>
+              <p className="body-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed neque dignissim consequat. A place for curious minds to explore ideas, develop skills and create meaningful work together. Replace this placeholder with your own story and purpose.</p>
               <a className="underlined-link" href="#domains">A little more about us <ArrowUpRight size={15} /></a>
             </motion.div>
           </div>
@@ -223,8 +223,8 @@ function App() {
 
         <section className="feature-section section-pad">
           <div className="section-shell feature-layout">
-            <div className="feature-visual"><div className="feature-emblem">CSI<span>✳</span></div><span className="feature-label">THE CHAPTER EXPERIENCE / 001</span></div>
-            <div className="feature-copy"><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> A SPACE TO EXPLORE</div><h2>One chapter.<br /><em>Many possibilities.</em></h2><p>Discover opportunities to learn, participate and contribute. From your first workshop to your next big build, there is always something new to explore.</p><a className="underlined-link" href="#join">Find your place in CSI <ArrowUpRight size={15}/></a></div>
+            <div className="feature-visual"><div className="feature-emblem">V<span>✳</span></div><span className="feature-label">THE CHAPTER EXPERIENCE / 001</span></div>
+            <div className="feature-copy"><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> A SPACE TO EXPLORE</div><h2>One chapter.<br /><em>Many possibilities.</em></h2><p>Discover opportunities to learn, participate and contribute. From your first workshop to your next big build, there is always something new to explore.</p><a className="underlined-link" href="#join">Find your place in the collective <ArrowUpRight size={15}/></a></div>
           </div>
         </section>
 
@@ -258,8 +258,8 @@ function App() {
 
       <GradientDivider tone="dark" />
       <footer className="footer">
-        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">C</span><span className="brand-copy"><strong>CSI · VIT CHENNAI</strong><small>Curiosity · Code · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
-        <div className="footer-bottom"><span>© 20XX CSI VIT CHENNAI. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
+        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">V</span><span className="brand-copy"><strong>THE COLLECTIVE</strong><small>Curiosity · Craft · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
+        <div className="footer-bottom"><span>© 20XX THE COLLECTIVE. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
       </footer>
     </>
   );
