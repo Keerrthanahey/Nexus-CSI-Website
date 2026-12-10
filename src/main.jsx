@@ -285,6 +285,7 @@ function App() {
 
   return <main className="desktop">
     <div className="cursor-aura" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
+    <div className="cursor-core" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
     
     <header className="system-bar">
@@ -306,6 +307,10 @@ function App() {
       </div>
       <CommunityPanel onOpen={openApp}/>
     </section>
+
+    <div className="kinetic-strip" aria-label="Learn build innovate inspire">
+      <div className="kinetic-track"><span>LEARN</span><b>✳</b><span>BUILD</span><b>✳</b><span>INNOVATE</span><b>✳</b><span>INSPIRE</span><b>✳</b><span>EMPOWER</span><b>✳</b><span>LEARN</span><b>✳</b><span>BUILD</span><b>✳</b><span>INNOVATE</span><b>✳</b><span>INSPIRE</span><b>✳</b><span>EMPOWER</span><b>✳</b></div>
+    </div>
 
     <div className="desktop-shortcuts">{apps.slice(0,6).map(app=>{const Icon=app.icon;return <button key={app.id} className="shortcut" onDoubleClick={()=>openApp(app.id)} onClick={()=>openApp(app.id)}><span className={"shortcut-icon "+app.color}><Icon size={20}/></span><span>{app.name}</span></button>;})}</div>
 
