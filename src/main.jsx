@@ -130,45 +130,37 @@ const modules = {
     metricLabel: "QUICK ACCESS",
     cards: [
       { icon: Globe2, title: "CSI India", text: "Learn about the national professional society, its purpose, history and activities.", link: "https://www.csi-india.org/about", linkLabel: "Visit CSI India" },
-      { icon: Github, title: "CSI website source", text: "Explore the CSI VITC website repository and its implementation.", link: "https://github.com/CSI-VITC/CSI-site", linkLabel: "Open repository" },
+      { icon: Github, title: "CSI VITC source", text: "Explore the chapter's official source repository.", link: "https://github.com/CSI-VITC/CSI-site", linkLabel: "Open CSI source" },
+      { icon: Github, title: "CSI VITC website — this project", text: "Explore the website repository, implementation and updates.", link: "https://github.com/Keerrthanahey/Nexus-CSI-Website", linkLabel: "View website repository" },
+      { icon: Instagram, title: "Instagram", text: "Follow CSI VIT Chennai for chapter updates, events and announcements.", link: "https://www.instagram.com/csi.vitc/", linkLabel: "Follow @csi.vitc" },
       { icon: Trophy, title: "CSI ORIGIN ’26", text: "Visit the official event experience for the chapter's national hackathon.", link: "https://origin.csivitc.online/", linkLabel: "Open event site" }
     ],
     tags: ["Official links", "Event archive", "Documentation"]
   }
 };
 
-function PixelPlanet() {
-  return <div className="planet-wrap" aria-hidden="true">
-    <div className="planet-grid" />
-    <div className="pixel-planet"><span className="planet-shine" /><span className="planet-crater crater-a" /><span className="planet-crater crater-b" /><span className="planet-crater crater-c" /></div>
-    <div className="planet-orbit orbit-a" /><div className="planet-orbit orbit-b" />
-    <span className="planet-satellite">✦</span>
-    <span className="planet-coordinate">CSI / VIT CHENNAI<br/>BUILD · LEARN · CONNECT</span>
-  </div>;
+function CommunityPanel({ onOpen }) {
+  const [activeTab, setActiveTab] = useState("discover");
+  const tabs = [
+    { id: "discover", label: "DISCOVER", title: "Find your next direction", text: "Explore communities, technical tracks and opportunities to get involved.", links: [{ id: "about", label: "About CSI", icon: Cpu }, { id: "domains", label: "Tech domains", icon: Layers3 }, { id: "team", label: "Meet the community", icon: Users }] },
+    { id: "events", label: "EVENTS", title: "Ideas become experiences", text: "Join workshops, technical sessions, challenges and hackathons.", links: [{ id: "events", label: "Explore events", icon: CalendarDays }, { id: "join", label: "Get involved", icon: GraduationCap }] },
+    { id: "build", label: "BUILD", title: "Make something real", text: "Collaborate on projects, learn in public and contribute to open source.", links: [{ id: "projects", label: "Project showcase", icon: Code2 }, { id: "files", label: "Resources & GitHub", icon: Github }] }
+  ];
+  const current = tabs.find(tab => tab.id === activeTab);
+  return <aside className="community-panel">
+    <div className="community-panel-top"><span className="module-eyebrow">CSI VITC / COMMUNITY HUB</span><span className="hub-live"><i/> OPEN</span></div>
+    <div className="hub-tabs" role="tablist" aria-label="Explore CSI">
+      {tabs.map(tab => <button key={tab.id} role="tab" aria-selected={activeTab === tab.id} className={activeTab === tab.id ? "selected" : ""} onClick={() => setActiveTab(tab.id)}>{tab.label}</button>)}
+    </div>
+    <div className="hub-feature">
+      <span className="hub-index">0{tabs.findIndex(tab => tab.id === activeTab) + 1} / 03</span>
+      <h2>{current.title}</h2><p>{current.text}</p>
+      <div className="hub-links">{current.links.map(item => { const Icon = item.icon; return <button key={item.id} onClick={() => onOpen(item.id)}><Icon size={16}/><span>{item.label}</span><ArrowUpRight size={13}/></button>; })}</div>
+    </div>
+    <div className="hub-footer"><span>LEARN / BUILD / CONNECT</span><a href="https://www.instagram.com/csi.vitc/" target="_blank" rel="noreferrer"><Instagram size={14}/> @CSI.VITC</a></div>
+  </aside>;
 }
 
-function BootScreen({ onFinish }) {
-  const [progress, setProgress] = useState(0);
-  useEffect(() => {
-    const start = performance.now(); let frame;
-    const tick = now => {
-      const next = Math.min(100, Math.round((now - start) / 15));
-      setProgress(next);
-      if (next < 100) frame = requestAnimationFrame(tick);
-      else setTimeout(onFinish, 350);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [onFinish]);
-  return <motion.div className="boot-screen" exit={{ opacity: 0, scale: 1.02 }} transition={{ duration: .55 }}>
-    <div className="boot-mark"><span>CSI</span></div>
-    <p className="boot-kicker">COMPUTER SOCIETY OF INDIA · VIT CHENNAI</p>
-    <h1>WELCOME<span> TO CSI.</span></h1>
-    <div className="boot-progress"><span style={{ width: progress + "%" }} /></div>
-    <div className="boot-meta"><span>INITIALISING COMMUNITY</span><span>{String(progress).padStart(3, "0")}%</span></div>
-    <div className="boot-scanlines" />
-  </motion.div>;
-}
 
 function CardGrid({ cards }) {
   return <div className="info-grid">{cards.map((card, index) => {
@@ -189,7 +181,7 @@ function WindowContent({ id, onOpen }) {
     <p>For chapter enquiries, collaborations, event partnerships and general communication, reach out through the chapter email.</p>
     <a className="neon-button" href="mailto:csi.vitc@gmail.com">EMAIL THE CHAPTER <ArrowUpRight size={15}/></a>
     <div className="contact-lines"><span>EMAIL</span><strong>csi.vitc@gmail.com</strong><span>INSTITUTION</span><strong>VIT Chennai</strong><span>CHAPTER</span><strong>Computer Society of India · Student Chapter</strong></div>
-    <div className="social-links"><a href="https://github.com/CSI-VITC/CSI-site" target="_blank" rel="noreferrer" aria-label="CSI VITC GitHub"><Github size={17}/></a></div>
+    <div className="social-links"><a href="https://github.com/Keerrthanahey/Nexus-CSI-Website" target="_blank" rel="noreferrer" aria-label="CSI VITC website GitHub"><Github size={17}/></a><a href="https://www.instagram.com/csi.vitc/" target="_blank" rel="noreferrer" aria-label="CSI VITC Instagram"><Instagram size={17}/></a></div>
   </div>;
   const data = modules[id] || modules.about;
   return <div className="module-content">
@@ -258,7 +250,6 @@ function Launchpad({ open, onClose, onOpen }) {
 }
 
 function App() {
-  const [booting, setBooting] = useState(true);
   const [openWindows, setOpenWindows] = useState(["about"]);
   const [active, setActive] = useState("about");
   const [minimized, setMinimized] = useState([]);
@@ -295,7 +286,7 @@ function App() {
   return <main className="desktop">
     <div className="cursor-aura" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
-    <div className="star-field" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:(i*37%97)+"%",top:(i*61%91)+"%",animationDelay:(i%8)*-.4+"s"}}/>)}</div>
+    
     <header className="system-bar">
       <div className="system-left"><span className="system-logo">CSI</span><strong>CSI VIT CHENNAI</strong><span className="system-divider">/</span><span className="system-mode">COMPUTER SOCIETY OF INDIA</span></div>
       <div className="system-right"><span className="system-live"><i/> COMMUNITY ONLINE</span><Wifi size={14}/><Battery size={15}/><span className="clock">{clock}</span><button className="icon-button" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button></div>
@@ -312,7 +303,7 @@ function App() {
         </motion.div>
         <div className="desktop-meta"><span>LEARN / BUILD / CONNECT</span><span>VIT CHENNAI <i/></span></div>
       </div>
-      <PixelPlanet/>
+      <CommunityPanel onOpen={openApp}/>
     </section>
 
     <div className="desktop-shortcuts">{apps.slice(0,6).map(app=>{const Icon=app.icon;return <button key={app.id} className="shortcut" onDoubleClick={()=>openApp(app.id)} onClick={()=>openApp(app.id)}><span className={"shortcut-icon "+app.color}><Icon size={20}/></span><span>{app.name}</span></button>;})}</div>
@@ -332,7 +323,6 @@ function App() {
     </nav>
 
     <div className="desktop-corner"><span>CSI_VITC / COMMUNITY PORTAL</span><span>© CSI VIT CHENNAI</span></div>
-    <AnimatePresence>{booting && <BootScreen onFinish={()=>setBooting(false)}/>}</AnimatePresence>
   </main>;
 }
 
