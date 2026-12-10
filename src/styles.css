@@ -429,3 +429,45 @@
 @keyframes nova-float{50%{transform:translateY(-6px);box-shadow:0 0 46px rgba(157,89,255,.38)}}
 @media(max-width:760px){.gallery-grid,.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-art{height:95px}}
 @media(max-width:520px){.gallery-grid,.resource-grid{grid-template-columns:1fr}.gallery-filters,.resource-filters{gap:5px}.gallery-filters button,.resource-filters button{padding:6px 9px}}
+
+
+/* Reference-matched CSI desktop assets and restrained macOS finish */
+:root{--cyan:#e8e4dc;--line:rgba(255,255,255,.13);--muted:#a5a5aa}
+.desktop{
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(88,91,106,.20),transparent 48%),
+    radial-gradient(ellipse at 12% 88%,rgba(57,68,94,.20),transparent 44%),
+    linear-gradient(145deg,#090a0e 0%,#15161b 52%,#08090d 100%);
+}
+.wallpaper-grid{opacity:.035;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)}
+.wallpaper-glow{opacity:.24;filter:blur(135px)}
+.glow-cyan{background:rgba(150,165,195,.12)}
+.glow-purple{background:rgba(118,105,145,.10)}
+.mac-desktop-brand{color:rgba(255,255,255,.23)}
+.mac-wallpaper-mark{border-color:rgba(255,255,255,.075);background:radial-gradient(circle,rgba(255,255,255,.065),rgba(255,255,255,.008) 62%,transparent 70%);box-shadow:0 0 100px rgba(255,255,255,.035),inset 0 0 50px rgba(255,255,255,.02)}
+.mac-wallpaper-mark:before,.mac-wallpaper-mark:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent)}
+.mac-desktop-icon{color:#f0eee9}
+.mac-file-icon{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.055));border-color:rgba(255,255,255,.22);color:#e9e5dc}
+.mac-file-icon img,.app-icon img,.mac-dock-item img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.mac-file-icon img{padding:0}
+.mac-dock-item{overflow:visible}
+.mac-dock-item img{border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.app-icon{overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.07));border-color:rgba(255,255,255,.20)}
+.app-icon img{border-radius:13px}
+.app-window{border-color:rgba(255,255,255,.22);background:rgba(19,20,25,.94);box-shadow:0 35px 110px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.035)}
+.app-window.active{border-color:rgba(255,255,255,.32);box-shadow:0 35px 110px rgba(0,0,0,.64),0 0 0 1px rgba(255,255,255,.05)}
+.window-titlebar{background:linear-gradient(180deg,rgba(68,69,76,.88),rgba(39,40,46,.86));border-bottom-color:rgba(255,255,255,.11)}
+.window-title svg,.window-title{color:#eeeae3}
+.module-content{background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px)}
+.info-card{border-color:rgba(255,255,255,.10);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(13,14,18,.40))}
+.info-card:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.075)}
+.info-icon{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e8e4dc}
+.card-link,.social-links a:hover{color:#fff}
+.module-tags span{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.035);color:#c8c5be}
+.launchpad{background:rgba(35,36,42,.90);border-color:rgba(255,255,255,.18);backdrop-filter:blur(32px) saturate(150%)}
+.launchpad-overlay{background:rgba(8,9,13,.62);backdrop-filter:blur(25px)}
+.app-icon{color:#f0eee8}
+.mac-dock{background:linear-gradient(180deg,rgba(245,247,255,.20),rgba(193,202,226,.10));border-color:rgba(255,255,255,.22)}
+.mac-dock-item{background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.055));border-color:rgba(255,255,255,.15)}
+.mac-dock-item:hover{background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.10));box-shadow:0 12px 24px rgba(0,0,0,.32),0 0 18px rgba(255,255,255,.10)}
+@media(max-width:800px){.mac-dock-item img{border-radius:10px}}
