@@ -63,7 +63,7 @@ The experience combines a dark, futuristic visual identity with macOS-inspired i
 **Requirements:** Node.js 20 or later and npm.
 
 ```bash
-git clone https://github.com/Keerthanahey/Nexus-CSI-Website.git
+git clone https://github.com/Keerrthanahey/Nexus-CSI-Website.git
 cd Nexus-CSI-Website
 npm install
 npm run dev
