@@ -511,11 +511,9 @@ function App() {
 
 
     <nav className="mac-dock" aria-label="macOS application dock">
-      <button className="mac-dock-item launchpad-item" onClick={()=>setLaunchOpen(v=>!v)} title="Launchpad">{iconSources.launchpad ? <img src={iconSources.launchpad} alt="" draggable="false"/> : <Grid3X3 size={25}/>}<span className="mac-dock-tooltip">Launchpad</span></button>
-      <span className="mac-dock-divider"/>
       {apps.filter(app=>["about","domains","events","projects","terminal"].includes(app.id)).map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"mac-dock-item "+(isOpen?"running":"")} onClick={()=>openApp(app.id)} title={app.name}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}<span className="mac-dock-tooltip">{app.name}</span></button>;})}
       <span className="mac-dock-divider"/>
-      <button className="mac-dock-item" onClick={()=>setSearchOpen(v=>!v)} title="Search"><Search size={24}/><span className="mac-dock-tooltip">Search</span></button>
+      <button className="mac-dock-item launchpad-item" onClick={()=>setLaunchOpen(v=>!v)} title="Launchpad">{iconSources.launchpad ? <img src={iconSources.launchpad} alt="" draggable="false"/> : <Grid3X3 size={25}/>}<span className="mac-dock-tooltip">Launchpad</span></button>
     </nav>
     
   </main>;
