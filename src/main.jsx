@@ -1,267 +1,211 @@
-import React, { Component, useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import Spline from "@splinetool/react-spline";
-import Tilt from "react-parallax-tilt";
-import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Menu, X, Sparkles, ArrowRight, Instagram, Linkedin, Mail } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Terminal, Folder, CalendarDays, Code2, Users, Layers3, Mail, Search,
+  Wifi, Battery, Command, X, Minus, Maximize2, ArrowUpRight, Github,
+  Monitor, Grid3X3, ChevronRight, Cpu, Sparkles, Globe2, FileText, Settings2
+} from "lucide-react";
 import "./styles.css";
 
-const SPLINE_SCENE = "https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode";
-
-const stats = [
-  { value: 0, suffix: "+", label: "Members · update figure" },
-  { value: 0, suffix: "+", label: "Events · update figure" },
-  { value: 0, suffix: "+", label: "Workshops · update figure" },
-  { value: 0, suffix: "", label: "Years · update figure" }
+const apps = [
+  { id: "about", name: "About", short: "ABOUT.EXE", icon: Cpu, color: "cyan", hint: "A little about this space" },
+  { id: "projects", name: "Projects", short: "PROJECTS", icon: Code2, color: "violet", hint: "Experiments and builds" },
+  { id: "events", name: "Events", short: "EVENT_LOG", icon: CalendarDays, color: "blue", hint: "What's happening next" },
+  { id: "domains", name: "Domains", short: "DOMAINS", icon: Layers3, color: "pink", hint: "Explore areas of interest" },
+  { id: "team", name: "People", short: "CREW", icon: Users, color: "green", hint: "Meet the community" },
+  { id: "contact", name: "Contact", short: "CONNECT", icon: Mail, color: "orange", hint: "Start a conversation" },
+  { id: "terminal", name: "Terminal", short: "TERMINAL", icon: Terminal, color: "terminal", hint: "A tiny command line" },
+  { id: "files", name: "File system", short: "FILES", icon: Folder, color: "yellow", hint: "Browse the archive" }
 ];
 
-const departments = [
-  ["01", "Technology", "Build what comes next. Explore emerging tools, engineer solutions and turn ambitious ideas into working prototypes.", "01 / ENGINEERING"],
-  ["02", "Design", "Give ideas a visual language. Shape experiences through thoughtful interfaces, visual systems and creative direction.", "02 / CREATIVE"],
-  ["03", "Research", "Stay curious, ask better questions and turn exploration into insight through experiments and collaborative learning.", "03 / DISCOVERY"],
-  ["04", "Outreach", "Create meaningful connections with people, institutions and communities beyond the campus.", "04 / COMMUNITY"],
-  ["05", "Operations", "Bring plans to life with considered logistics, reliable systems and a culture of getting things done.", "05 / EXECUTION"],
-  ["06", "Media", "Capture the moments, tell the stories and build a distinct voice for everything the society creates.", "06 / STORYTELLING"]
-];
+const modules = {
+  about: { eyebrow: "SYSTEM / 01", title: "A space for curious minds.", description: "A community built around ideas, experimentation and making things that matter. This is a flexible prototype: replace the sample copy with your own story.", tags: ["Curiosity", "Technology", "Community"], metric: "01", metricLabel: "THE ORIGIN" },
+  projects: { eyebrow: "ARCHIVE / 02", title: "Ideas become real here.", description: "A showcase for experiments, prototypes and collaborative builds. Add project summaries, contributors, technologies and links to live demos.", tags: ["Web experiences", "Open source", "Experiments"], metric: "08", metricLabel: "SAMPLE FILES" },
+  events: { eyebrow: "UPLINK / 03", title: "Upcoming transmissions.", description: "A home for workshops, talks, meetups and challenges. Replace these sample entries with confirmed dates and registration links.", tags: ["Workshop · TBA", "Build night · TBA", "Community meetup · TBA"], metric: "03", metricLabel: "SAMPLE EVENTS" },
+  domains: { eyebrow: "SECTORS / 04", title: "Choose a field to explore.", description: "Different disciplines, one shared curiosity. Each domain can grow into its own page, project collection or learning track.", tags: ["Development", "Design", "Research", "Media", "Operations", "Outreach"], metric: "06", metricLabel: "DOMAINS" },
+  team: { eyebrow: "CREW / 05", title: "Made better together.", description: "Introduce the people behind the work. Add approved names, roles, portraits and profile links when the details are ready.", tags: ["Leadership", "Core team", "Contributors"], metric: "∞", metricLabel: "POSSIBILITIES" },
+  files: { eyebrow: "DATA BANK / 06", title: "The archive is waiting.", description: "Use this space for resources, documentation, useful links and downloadable material. The file cards below are visual placeholders.", tags: ["Getting started.pdf", "Brand assets.zip", "Community guide.md"], metric: "03", metricLabel: "SAMPLE FILES" }
+};
 
-class SplineBoundary extends Component {
-  constructor(props) { super(props); this.state = { failed: false }; }
-  static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() {}
-  render() { return this.state.failed ? null : this.props.children; }
+function PixelPlanet() {
+  return <div className="planet-wrap" aria-hidden="true">
+    <div className="planet-grid" />
+    <div className="pixel-planet">
+      <span className="planet-shine" />
+      <span className="planet-crater crater-a" />
+      <span className="planet-crater crater-b" />
+      <span className="planet-crater crater-c" />
+    </div>
+    <div className="planet-orbit orbit-a" />
+    <div className="planet-orbit orbit-b" />
+    <span className="planet-satellite">✦</span>
+    <span className="planet-coordinate">34° 08' 12.4"N<br/>118° 19' 03.2"W</span>
+  </div>;
 }
 
-function ParticleField() {
-  const canvasRef = useRef(null);
+function BootScreen({ onFinish }) {
+  const [progress, setProgress] = useState(0);
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
-    let width = 0, height = 0, raf = 0;
-    let particles = [];
-    const pointer = { x: -1000, y: -1000 };
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width; height = rect.height;
-      canvas.width = width * dpr; canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(100, Math.floor(width * height / 10500));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
-        r: Math.random() * 1.5 + .5
-      }));
+    const start = performance.now();
+    let frame;
+    const tick = now => {
+      const next = Math.min(100, Math.round((now - start) / 15));
+      setProgress(next);
+      if (next < 100) frame = requestAnimationFrame(tick);
+      else setTimeout(onFinish, 350);
     };
-    const move = e => { const r = canvas.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; };
-    const leave = () => { pointer.x = -1000; pointer.y = -1000; };
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach((p, i) => {
-        const dx = p.x - pointer.x, dy = p.y - pointer.y, dist = Math.hypot(dx, dy);
-        if (dist < 125 && dist > 0) {
-          const force = (125 - dist) / 125;
-          p.vx += (dx / dist) * force * .8;
-          p.vy += (dy / dist) * force * .8;
-        }
-        p.vx *= .985; p.vy *= .985;
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(214,177,117,.72)"; ctx.fill();
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 92) {
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(214,177,117,${(1 - d / 92) * .13})`; ctx.lineWidth = .6; ctx.stroke();
-          }
-        }
-      });
-      raf = requestAnimationFrame(draw);
-    };
-    resize(); draw();
-    window.addEventListener("resize", resize);
-    canvas.addEventListener("pointermove", move);
-    canvas.addEventListener("pointerleave", leave);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); canvas.removeEventListener("pointermove", move); canvas.removeEventListener("pointerleave", leave); };
-  }, []);
-  return <canvas className="particle-canvas" ref={canvasRef} aria-hidden="true" />;
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [onFinish]);
+  return <motion.div className="boot-screen" exit={{ opacity: 0, scale: 1.02 }} transition={{ duration: .55 }}>
+    <div className="boot-mark"><span>NX</span></div>
+    <p className="boot-kicker">PERSONAL COMPUTING ENVIRONMENT</p>
+    <h1>WELCOME<span> BACK.</span></h1>
+    <div className="boot-progress"><span style={{ width: progress + "%" }} /></div>
+    <div className="boot-meta"><span>INITIALISING INTERFACE</span><span>{String(progress).padStart(3, "0")}%</span></div>
+    <div className="boot-scanlines" />
+  </motion.div>;
 }
 
-function Counter({ value, suffix }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: .65 });
-  const count = useMotionValue(0);
-  const rounded = useTransform(count, latest => Math.round(latest));
-  const display = useTransform(rounded, latest => String(latest).padStart(Number(value) < 10 ? 2 : 1, "0") + suffix);
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(count, Number(value), { duration: 1.45, ease: [0.16, 1, 0.3, 1] });
-    return controls.stop;
-  }, [inView, value, count]);
-  return <motion.span ref={ref}>{display}</motion.span>;
+function WindowContent({ id, onOpen }) {
+  if (id === "terminal") return <TerminalContent onOpen={onOpen} />;
+  if (id === "contact") return <div className="contact-panel">
+    <div className="module-eyebrow">OPEN CHANNEL / 07</div><h2>Let's build<br/><em>something.</em></h2>
+    <p>Have a question, an idea or something worth collaborating on? Send a signal.</p>
+    <a className="neon-button" href="mailto:hello@example.com">SEND A MESSAGE <ArrowUpRight size={15}/></a>
+    <div className="contact-lines"><span>EMAIL</span><strong>hello@example.com</strong><span>ELSEWHERE</span><strong>Social links coming soon</strong></div>
+  </div>;
+  const data = modules[id] || modules.about;
+  return <div className="module-content">
+    <div className="module-eyebrow">{data.eyebrow} <span>● ONLINE</span></div>
+    <div className="module-main">
+      <div className="module-copy"><h2>{data.title}</h2><p>{data.description}</p>
+        <div className="module-tags">{data.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+      </div>
+      <div className="module-metric"><strong>{data.metric}</strong><span>{data.metricLabel}</span><div className="metric-bars"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div>
+    </div>
+    <div className="module-bottom"><span>END OF TRANSMISSION</span><span>NX / 20XX</span></div>
+  </div>;
 }
 
-function GradientDivider({ tone = "light" }) {
-  return <div className={`gradient-divider ${tone}`} aria-hidden="true"><span /></div>;
+function TerminalContent({ onOpen }) {
+  const [command, setCommand] = useState("");
+  const [history, setHistory] = useState(["NX OS [Version 2.0.26]", "Type help to view available commands.", ""]);
+  const run = e => {
+    e.preventDefault();
+    const value = command.trim().toLowerCase();
+    if (!value) return;
+    let response = "Command not found. Type help to see available commands.";
+    if (value === "help") response = "help · about · projects · events · domains · team · contact · clear";
+    else if (value === "clear") { setHistory([]); setCommand(""); return; }
+    else if (["about","projects","events","domains","team","contact"].includes(value)) { onOpen(value); response = "Opening " + value + "..."; }
+    else if (value === "whoami") response = "A curious mind exploring the next frontier.";
+    setHistory(old => [...old, "> " + command, response, ""]);
+    setCommand("");
+  };
+  return <div className="terminal-content"><div className="module-eyebrow">NX SHELL / INTERACTIVE</div>
+    <div className="terminal-output">{history.map((line,i)=><div key={i}>{line || "\u00a0"}</div>)}</div>
+    <form onSubmit={run} className="terminal-form"><span>guest@nx:~$</span><input value={command} onChange={e=>setCommand(e.target.value)} autoFocus placeholder="type a command..." aria-label="Terminal command"/></form>
+  </div>;
+}
+
+function AppWindow({ id, title, active, onClose, onMinimize, onFocus, onOpen }) {
+  const [maximized, setMaximized] = useState(false);
+  const Icon = apps.find(a=>a.id===id)?.icon || Monitor;
+  return <motion.section drag={!maximized} dragMomentum={false} onPointerDown={onFocus}
+    initial={{ opacity: 0, scale: .92, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }}
+    exit={{ opacity: 0, scale: .94, y: 12 }} transition={{ type: "spring", stiffness: 280, damping: 26 }}
+    className={"app-window " + (maximized ? "maximized " : "") + (active ? "active" : "")}>
+    <header className="window-titlebar">
+      <div className="window-controls">
+        <button className="control close" onClick={onClose} aria-label="Close window"><X size={10}/></button>
+        <button className="control minimize" onClick={onMinimize} aria-label="Minimize window"><Minus size={10}/></button>
+        <button className="control maximize" onClick={()=>setMaximized(v=>!v)} aria-label="Toggle maximize"><Maximize2 size={9}/></button>
+      </div>
+      <div className="window-title"><Icon size={13}/><span>{title}</span></div>
+      <span className="window-status">● SESSION ACTIVE</span>
+    </header>
+    <div className="window-body"><WindowContent id={id} onOpen={onOpen}/></div>
+    <div className="window-resize-hint">NX / APP WINDOW</div>
+  </motion.section>;
+}
+
+function Launchpad({ open, onClose, onOpen }) {
+  return <AnimatePresence>{open && <motion.div className="launchpad-overlay" initial={{opacity:0,backdropFilter:"blur(0px)"}} animate={{opacity:1,backdropFilter:"blur(18px)"}} exit={{opacity:0}} onClick={onClose}>
+    <motion.div className="launchpad" initial={{y:24,scale:.96}} animate={{y:0,scale:1}} exit={{y:18,scale:.97}} onClick={e=>e.stopPropagation()}>
+      <div className="launchpad-head"><div><span className="module-eyebrow">APPLICATION GRID</span><h2>Launchpad<span>.</span></h2></div><button className="icon-button" onClick={onClose}><X size={18}/></button></div>
+      <div className="launch-grid">{apps.map(app=>{const Icon=app.icon;return <button key={app.id} className="launch-item" onClick={()=>{onOpen(app.id);onClose();}}><span className={"app-icon "+app.color}><Icon size={23}/></span><strong>{app.name}</strong><small>{app.short}</small></button>;})}</div>
+    </motion.div>
+  </motion.div>}</AnimatePresence>;
 }
 
 function App() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [splineReady, setSplineReady] = useState(false);
-  const [theme, setTheme] = useState("arcana");
+  const [booting, setBooting] = useState(true);
+  const [openWindows, setOpenWindows] = useState(["about"]);
+  const [active, setActive] = useState("about");
+  const [minimized, setMinimized] = useState([]);
+  const [launchOpen, setLaunchOpen] = useState(false);
+  const [clock, setClock] = useState("");
+  const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const update = () => setClock(new Intl.DateTimeFormat([], {hour:"2-digit",minute:"2-digit"}).format(new Date()));
+    update(); const timer=setInterval(update,10000); return ()=>clearInterval(timer);
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
+  const openApp = id => {
+    if (id === "launchpad") { setLaunchOpen(true); return; }
+    setOpenWindows(old=>old.includes(id)?old:[...old,id]);
+    setMinimized(old=>old.filter(x=>x!==id));
+    setActive(id);
+  };
+  const closeApp = id => { setOpenWindows(old=>old.filter(x=>x!==id)); setMinimized(old=>old.filter(x=>x!==id)); const next=openWindows.filter(x=>x!==id);setActive(next.length?next[next.length-1]:""); };
+  const minimizeApp = id => { setMinimized(old=>[...old,id]); const next=openWindows.filter(x=>x!==id && !minimized.includes(x));setActive(next.length?next[next.length-1]:""); };
+  const visibleApps = useMemo(()=>apps.filter(a=>a.name.toLowerCase().includes(search.toLowerCase())),[search]);
 
-  return (
-    <div className={"site-shell theme-" + theme}>
-      <div className="topline" />
-      <header className={`glass-nav ${scrolled ? "is-scrolled" : ""}`}>
-        <a className="brand" href="#home" onClick={closeMenu}>
-          <span className="brand-mark">A</span>
-          <span className="brand-copy"><strong>THE ARCANA</strong><small>Victorian · Celestial · Creative</small></span>
-        </a>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          <a href="#story" onClick={closeMenu}>About</a>
-          <a href="#work" onClick={closeMenu}>What we do</a>
-          <a href="#events" onClick={closeMenu}>Events</a>
-          <a href="#domains" onClick={closeMenu}>Domains</a>
-          <a href="#people" onClick={closeMenu}>Council</a>
-        </nav>
-        <button className="theme-switch" onClick={() => setTheme(v => v === "arcana" ? "victorian" : "arcana")} aria-label="Switch visual theme"><span className="theme-switch-icon">✧</span><span>{theme === "arcana" ? "VICTORIAN" : "ARCANA"}</span></button>
-        <a className="nav-join" href="#join">Enter the circle <ArrowUpRight size={14} /></a>
-        <button className="menu-button" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
-      </header>
+  return <main className="desktop">
+    <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
+    <div className="star-field" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:(i*37%97)+"%",top:(i*61%91)+"%",animationDelay:(i%8)*-.4+"s"}}/>)}</div>
+    <header className="system-bar">
+      <div className="system-left"><span className="system-logo">NX</span><strong>NEXUS</strong><span className="system-divider">/</span><span className="system-mode">PERSONAL DESKTOP ENVIRONMENT</span></div>
+      <div className="system-right"><span className="system-live"><i/> SYSTEM ONLINE</span><Wifi size={14}/><Battery size={15}/><span className="clock">{clock}</span><button className="icon-button" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button></div>
+    </header>
 
-      <main>
-        <section className="hero" id="home">
-          <ParticleField />
-          <div className="hero-glow glow-one" /><div className="hero-glow glow-two" />
-          <div className="hero-grid">
-            <motion.div className="hero-copy" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, ease: [.2,.7,.2,1] }}>
-              <div className="eyebrow"><span className="eyebrow-line" /> AN ENCHANTED WORLD OF IDEAS</div>
-              <h1>Enter the<br /><em>Arcana.</em></h1>
-              <p>A world shaped by imagination, discovery and the art of making extraordinary things together.</p>
-              <div className="hero-actions"><a className="button button-gold" href="#story">Discover the story <ArrowUpRight size={15} /></a><a className="text-action" href="#domains">Explore the quests <ArrowDownRight size={15} /></a></div>
-              <div className="hero-footnote"><span className="tiny-star">✳</span> A meeting of Victorian elegance and celestial mystery.</div>
-            </motion.div>
-            <motion.div className="spline-stage" initial={{ opacity: 0, scale: .88, rotate: -4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.15, delay: .12, ease: [.2,.7,.2,1] }}>
-              <div className="orb-ring ring-a" /><div className="orb-ring ring-b" />
-              <div className="spline-fallback"><div className="fallback-orb"><span>✳</span></div></div>
-              <SplineBoundary><Spline scene={SPLINE_SCENE} onLoad={() => setSplineReady(true)} /></SplineBoundary>
-              <div className="scene-caption"><span className={splineReady ? "live-dot live" : "live-dot"} /> THE CELESTIAL RELIC / 001</div>
-            </motion.div>
-          </div>
-          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>EST. IN WONDER · VOL. I</span></div>
-        </section>
+    <section className="desktop-content">
+      <div className="desktop-copy">
+        <motion.div initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.25}} className="desktop-kicker"><span/> YOUR SPACE. YOUR NEXT MOVE.</motion.div>
+        <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.35}}>Explore the<br/><em>unknown.</em></motion.h1>
+        <motion.p initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.48}}>A digital playground for ideas, people and projects. Open an application to begin exploring.</motion.p>
+        <motion.div className="desktop-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}}>
+          <button className="primary-action" onClick={()=>setLaunchOpen(true)}><Grid3X3 size={15}/> OPEN LAUNCHPAD</button>
+          <span className="key-hint"><Command size={12}/> CLICK AN ICON TO EXPLORE</span>
+        </motion.div>
+        <div className="desktop-meta"><span>BUILD / LEARN / EXPLORE</span><span>LATENCY 12MS <i/></span></div>
+      </div>
+      <PixelPlanet/>
+    </section>
 
-        <GradientDivider tone="dark" />
+    <div className="desktop-shortcuts">{apps.slice(0,6).map(app=>{const Icon=app.icon;return <button key={app.id} className="shortcut" onDoubleClick={()=>openApp(app.id)} onClick={()=>setActive(app.id)}><span className={"shortcut-icon "+app.color}><Icon size={20}/></span><span>{app.name}</span></button>;})}</div>
 
-        <section className="story-section section-pad" id="story">
-          <div className="section-shell story-layout">
-            <motion.div className="story-visual" initial={{ opacity: 0, x: -35 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .75 }}>
-              <div className="story-image"><div className="image-frame" /><span className="image-index">FIG. 01 — THE COLLECTIVE</span></div>
-              <div className="story-stamp"><Sparkles size={18} /><span>Curiosity<br />in motion</span></div>
-            </motion.div>
-            <motion.div className="story-content" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}>
-              <div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 01 / OUR STORY</div>
-              <h2>A legacy of learning.<br /><em>A future of making.</em></h2>
-              <p className="lead">A student-led community for people who are curious about computing, technology and the possibilities they can create.</p>
-              <p className="body-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo sed neque dignissim consequat. A place for curious minds to explore ideas, develop skills and create meaningful work together. Replace this placeholder with your own story and purpose.</p>
-              <a className="underlined-link" href="#domains">A little more about us <ArrowUpRight size={15} /></a>
-            </motion.div>
-          </div>
-        </section>
+    <AnimatePresence>{openWindows.filter(id=>!minimized.includes(id)).map(id=><AppWindow key={id} id={id} title={apps.find(a=>a.id===id)?.name || id} active={active===id} onClose={()=>closeApp(id)} onMinimize={()=>minimizeApp(id)} onFocus={()=>setActive(id)} onOpen={openApp}/>)}</AnimatePresence>
 
-        <section className="why-section section-pad" id="work">
-          <div className="why-moon moon-left"><span>✦</span></div>
-          <div className="why-copy"><div className="eyebrow"><span className="eyebrow-line" /> THE ART OF THE EXTRAORDINARY</div><h2>Why <em>us?</em></h2><p>We create worlds where curiosity becomes craft, where every question opens a door and every collaboration leaves a mark. Step beyond the ordinary and discover what we can create together.</p><span className="why-seal">✧ &nbsp; EST. IN WONDER &nbsp; ✧</span></div>
-          <div className="why-moon moon-right"><span>✦</span></div>
-        </section>
+    <AnimatePresence>{searchOpen && <motion.div className="search-panel" initial={{opacity:0,y:-8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}}><div className="search-input"><Search size={16}/><input autoFocus placeholder="Search applications..." value={search} onChange={e=>setSearch(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setSearch("");}}><X size={15}/></button></div><div className="search-results">{visibleApps.map(app=><button key={app.id} onClick={()=>{openApp(app.id);setSearchOpen(false);setSearch("");}}><app.icon size={16}/>{app.name}<ChevronRight size={14}/></button>)}</div></motion.div>}</AnimatePresence>
 
-        <section className="stats-section">
-          <div className="stats-shell">
-            <div className="stats-heading"><span className="eyebrow"><span className="eyebrow-line" /> A COMMUNITY IN MOTION</span><p>Small beginnings.<br /><em>Meaningful momentum.</em></p></div>
-            <div className="stats-grid">{stats.map((stat, i) => <motion.div className="stat" key={stat.label} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .7 }} transition={{ delay: i * .1, duration: .55 }}><div className="stat-number"><Counter value={stat.value} suffix={stat.suffix} /></div><div className="stat-label">{stat.label}</div></motion.div>)}</div>
-          </div>
-          <p className="stats-note">Impact counters are placeholders — replace them with verified chapter figures before publishing.</p>
-        </section>
+    <Launchpad open={launchOpen} onClose={()=>setLaunchOpen(false)} onOpen={openApp}/>
 
-        <GradientDivider tone="light" />
+    <nav className="dock" aria-label="Application dock">
+      <button className="dock-launch" onClick={()=>setLaunchOpen(v=>!v)} aria-label="Open launchpad"><Grid3X3 size={21}/></button>
+      <span className="dock-separator"/>
+      {apps.slice(0,7).map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"dock-app "+(isOpen?"is-open":"")} onClick={()=>openApp(app.id)} title={app.name}><Icon size={22}/></button>;})}
+      <span className="dock-separator"/>
+      <button className="dock-settings" onClick={()=>openApp("files")} title="File system"><Settings2 size={19}/></button>
+    </nav>
 
-        <section className="community-section section-pad" id="community">
-          <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 02 / THE GALLERY</div><h2>Fragments of<br /><em>another world.</em></h2></div><p>Explore the places, people and moments that give this world its character.</p></div>
-            <div className="community-gallery">
-              <div className="community-photo photo-one"><span>01 / LEARN</span></div>
-              <div className="community-photo photo-two"><span>02 / BUILD</span></div>
-              <div className="community-photo photo-three"><span>03 / CONNECT</span></div>
-            </div>
-          </div>
-        </section>
-
-        <GradientDivider tone="light" />
-
-        <section className="events-section section-pad" id="events">
-          <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 03 / THE QUEST LOG</div><h2>Schedule of <em>quests.</em></h2></div><p>A calendar of gatherings, discoveries and experiences. Replace the sample dates with your confirmed schedule.</p></div>
-            <div className="event-grid">
-              {[["01","MONTH · DAY, 20XX","The Founders' Lecture","A flagship talk bringing fresh perspectives and ambitious ideas into one room."],["02","MONTH · DAY, 20XX","Workshop & Atelier","A hands-on session to experiment, learn a new skill and make something together."],["03","MONTH · DAY, 20XX","Annual Assembly","A celebration of the work, people and stories that shaped the year."]].map((event,i)=><motion.article className="event-card" key={event[0]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}><div className="event-top"><span>{event[0]}</span><ArrowUpRight size={17}/></div><small>{event[1]}</small><h3>{event[2]}</h3><p>{event[3]}</p></motion.article>)}
-            </div>
-          </div>
-        </section>
-
-        <GradientDivider tone="light" />
-
-        <section className="feature-section section-pad">
-          <div className="section-shell feature-layout">
-            <div className="feature-visual"><div className="feature-emblem">V<span>✳</span></div><span className="feature-label">THE CHAPTER EXPERIENCE / 001</span></div>
-            <div className="feature-copy"><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> A SPACE TO EXPLORE</div><h2>One chapter.<br /><em>Many possibilities.</em></h2><p>Discover opportunities to learn, participate and contribute. From your first workshop to your next big build, there is always something new to explore.</p><a className="underlined-link" href="#join">Find your place in the collective <ArrowUpRight size={15}/></a></div>
-          </div>
-        </section>
-
-        <section className="domains-section section-pad" id="domains">
-          <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 04 / THE REALMS</div><h2>Choose your<br /><em>discipline.</em></h2></div><p>Explore the different realms of this collective. Each discipline brings its own craft, perspective and possibilities.</p></div>
-            <div className="domain-grid">{departments.map((d,i)=><Tilt key={d[0]} tiltMaxAngleX={7} tiltMaxAngleY={7} perspective={950} scale={1.025} transitionSpeed={650} glareEnable glareMaxOpacity={.13} glareColor="#d6b175" glarePosition="all" className="tilt-wrap"><motion.article className="domain-card" initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07 }}><div className="domain-meta"><span>{d[0]}</span><span>{d[3]}</span></div><div className="domain-symbol">{["⌘","✳","⌕","↗","◇","◌"][i]}</div><h3>{d[1]}</h3><p>{d[2]}</p><div className="domain-bottom"><span>EXPLORE DOMAIN</span><ArrowUpRight size={16}/></div></motion.article></Tilt>)}</div>
-          </div>
-        </section>
-
-        <section className="quote-section"><div className="quote-orbit" /><motion.div className="quote-inner" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}><span className="quote-mark">“</span><blockquote>Great things are done by a series of small things brought together.</blockquote><span className="quote-credit">A NOTE ON THE SPIRIT OF COLLABORATION</span></motion.div></section>
-
-        <GradientDivider tone="dark" />
-
-        <section className="advisors-section section-pad">
-          <div className="section-shell advisor-layout"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 06 / GUIDANCE & MENTORSHIP</div><h2>Great ideas grow<br />with <em>guidance.</em></h2><p>Introduce your faculty advisors and mentors here. Add their approved names, designations and portraits before the site goes public.</p></div><div className="advisor-placeholder"><span>FACULTY ADVISOR</span><strong>Name &amp; Designation</strong><small>Portrait placeholder · replace with approved image</small></div></div>
-        </section>
-
-        <section className="people-section section-pad" id="people">
-          <div className="section-shell">
-            <div className="section-heading-row"><div><div className="eyebrow eyebrow-dark"><span className="eyebrow-line" /> 07 / THE PEOPLE</div><h2>Good work begins<br />with <em>good people.</em></h2></div><p>Meet the people who help shape the society. Replace the portrait and role placeholders with approved committee details.</p></div>
-            <div className="people-grid">{[["PRESIDENT / CHAIRPERSON","Member Name","01"],["SECRETARY","Member Name","02"],["TECHNICAL LEAD","Member Name","03"]].map((p,i)=><motion.article className="person-card" key={p[2]} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i*.1 }}><div className={`person-image person-${i+1}`}><span>PORTRAIT / 0{p[2]}</span></div><div className="person-info"><div><h3>{p[1]}</h3><p>{p[0]}</p></div><ArrowUpRight size={18}/></div></motion.article>)}</div>
-          </div>
-        </section>
-
-        <section className="join-section" id="join">
-          <div className="join-glow" /><div className="join-content"><div className="eyebrow"><span className="eyebrow-line" /> 05 / JOIN THE CIRCLE</div><h2>Bring your curiosity.<br /><em>Find your people.</em></h2><p>Have an idea, a skill to share or simply the curiosity to begin? There is room for you here.</p><a className="button button-gold" href="mailto:club@example.com">Start a conversation <ArrowUpRight size={15}/></a></div>
-          <div className="join-orbit orbit-one"/><div className="join-orbit orbit-two"/>
-        </section>
-      </main>
-
-      <GradientDivider tone="dark" />
-      <footer className="footer">
-        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark">V</span><span className="brand-copy"><strong>THE COLLECTIVE</strong><small>Curiosity · Craft · Community</small></span></a><div className="footer-links"><a href="#story">Our story</a><a href="#events">Events</a><a href="#domains">Departments</a><a href="#people">Committee</a></div><div className="social-links"><a href="mailto:club@example.com" aria-label="Email"><Mail size={17}/></a><a href="#" aria-label="Instagram"><Instagram size={17}/></a><a href="#" aria-label="LinkedIn"><Linkedin size={17}/></a></div></div>
-        <div className="footer-bottom"><span>© 20XX THE ARCANA. CONCEPT PROTOTYPE.</span><span>AN IDEA IS ONLY THE BEGINNING.</span><a href="#home">BACK TO TOP ↑</a></div>
-      </footer>
-    </div>
-  );
+    <div className="desktop-corner"><span>NX_OS 2.0.26</span><span>© 20XX / CONCEPT BUILD</span></div>
+    <AnimatePresence>{booting && <BootScreen onFinish={()=>setBooting(false)}/>}</AnimatePresence>
+  </main>;
 }
 
 createRoot(document.getElementById("root")).render(<App />);
