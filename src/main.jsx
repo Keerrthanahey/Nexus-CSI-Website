@@ -353,8 +353,8 @@ function Launchpad({ open, onClose, onOpen }) {
 }
 
 function App() {
-  const [openWindows, setOpenWindows] = useState(["about"]);
-  const [active, setActive] = useState("about");
+  const [openWindows, setOpenWindows] = useState([]);
+  const [active, setActive] = useState("");
   const [minimized, setMinimized] = useState([]);
   const [launchOpen, setLaunchOpen] = useState(false);
   const [clock, setClock] = useState("");
@@ -391,31 +391,34 @@ function App() {
     <div className="cursor-core" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
     
-    <header className="system-bar">
-      <div className="system-left"><span className="system-logo"><img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai logo"/></span><strong>CSI VIT CHENNAI</strong><span className="system-divider">/</span><span className="system-mode">COMPUTER SOCIETY OF INDIA</span></div>
-      <div className="system-right"><span className="system-live"><i/> COMMUNITY ONLINE</span><Wifi size={14}/><Battery size={15}/><span className="clock">{clock}</span><button className="icon-button" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button></div>
+
+    <header className="mac-menubar">
+      <div className="mac-menu-left">
+        <button className="mac-apple" aria-label="CSI home" onClick={()=>{setLaunchOpen(v=>!v);}}><img src="./csi-vitc-logo.svg" alt="CSI"/></button>
+        <button className="mac-menu-brand" onClick={()=>setLaunchOpen(v=>!v)}>CSI VIT CHENNAI</button>
+        <button className="mac-menu-item" onClick={()=>setLaunchOpen(v=>!v)}>File</button>
+        <button className="mac-menu-item" onClick={()=>setSearchOpen(v=>!v)}>Edit</button>
+        <button className="mac-menu-item" onClick={()=>setLaunchOpen(v=>!v)}>View</button>
+        <button className="mac-menu-item" onClick={()=>setLaunchOpen(v=>!v)}>Window</button>
+        <button className="mac-menu-item" onClick={()=>setSearchOpen(v=>!v)}>Help</button>
+      </div>
+      <div className="mac-menu-right">
+        <span className="mac-status"><Wifi size={14}/></span>
+        <span className="mac-status"><Battery size={16}/></span>
+        <button className="mac-status" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button>
+        <span className="mac-clock">{new Intl.DateTimeFormat([], {weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())}</span>
+      </div>
     </header>
 
-    <section className="desktop-content">
-      <div className="desktop-copy">
-        <motion.div className="hero-emblem" initial={{opacity:0,scale:.82,rotate:-8}} animate={{opacity:1,scale:1,rotate:0}} transition={{type:"spring",stiffness:110,damping:16,delay:.12}}><span className="emblem-orbit orbit-one"/><span className="emblem-orbit orbit-two"/><img src="./csi-vitc-logo.svg" alt="Computer Society of India VIT Chennai emblem"/><span className="emblem-caption">EST. 1965 · VIT CHENNAI</span></motion.div>
-        <motion.div initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.25}} className="desktop-kicker"><span/> COMPUTER SOCIETY OF INDIA · VIT CHENNAI</motion.div>
-        <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.35}}>Build the<br/><em>future.</em></motion.h1>
-        <motion.p initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.48}}>A student technology community for curious minds. Discover ideas, explore emerging technologies, build projects and connect with people who make things happen.</motion.p>
-        <motion.div className="desktop-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}}>
-          <button className="primary-action" onClick={()=>setLaunchOpen(true)}><Grid3X3 size={15}/> EXPLORE CSI</button>
-          <span className="key-hint"><Command size={12}/> OPEN AN APP TO GET STARTED</span>
-        </motion.div>
-        <div className="desktop-meta"><span>LEARN / BUILD / CONNECT</span><span>VIT CHENNAI <i/></span></div>
-      </div>
-      <CommunityPanel onOpen={openApp}/>
-    </section>
-
-    <div className="kinetic-strip" aria-label="Learn build innovate inspire">
-      <div className="kinetic-track"><span>LEARN</span><b>✳</b><span>BUILD</span><b>✳</b><span>INNOVATE</span><b>✳</b><span>INSPIRE</span><b>✳</b><span>EMPOWER</span><b>✳</b><span>LEARN</span><b>✳</b><span>BUILD</span><b>✳</b><span>INNOVATE</span><b>✳</b><span>INSPIRE</span><b>✳</b><span>EMPOWER</span><b>✳</b></div>
+    <div className="mac-desktop-icons">
+      {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}><Icon size={25}/></span><span>{app.name}</span></button>;})}
     </div>
 
-    <div className="desktop-shortcuts">{apps.slice(0,6).map(app=>{const Icon=app.icon;return <button key={app.id} className="shortcut" onDoubleClick={()=>openApp(app.id)} onClick={()=>openApp(app.id)}><span className={"shortcut-icon "+app.color}><Icon size={20}/></span><span>{app.name}</span></button>;})}</div>
+    <div className="mac-desktop-brand" aria-hidden="true">
+      <div className="mac-wallpaper-mark"><img src="./csi-vitc-logo.svg" alt=""/></div>
+      <span>COMPUTER SOCIETY OF INDIA</span>
+      <small>VIT CHENNAI</small>
+    </div>
 
     <AnimatePresence>{openWindows.filter(id=>!minimized.includes(id)).map(id=><AppWindow key={id} id={id} title={apps.find(a=>a.id===id)?.name || id} active={active===id} onClose={()=>closeApp(id)} onMinimize={()=>minimizeApp(id)} onFocus={()=>setActive(id)} onOpen={openApp}/>)}</AnimatePresence>
 
@@ -423,15 +426,15 @@ function App() {
 
     <Launchpad open={launchOpen} onClose={()=>setLaunchOpen(false)} onOpen={openApp}/>
 
-    <nav className="dock" aria-label="CSI application dock">
-      <button className="dock-launch" onClick={()=>setLaunchOpen(v=>!v)} aria-label="Open launchpad"><Grid3X3 size={21}/></button>
-      <span className="dock-separator"/>
-      {apps.slice(0,8).map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"dock-app "+(isOpen?"is-open":"")} onClick={()=>openApp(app.id)} title={app.name}><Icon size={22}/></button>;})}
-      <span className="dock-separator"/>
-      <button className="dock-settings" onClick={()=>openApp("files")} title="Resources"><Settings2 size={19}/></button>
-    </nav>
 
-    <div className="desktop-corner"><span>CSI_VITC / COMMUNITY PORTAL</span><span>© CSI VIT CHENNAI</span></div>
+    <nav className="mac-dock" aria-label="macOS application dock">
+      <button className="mac-dock-item launchpad-item" onClick={()=>setLaunchOpen(v=>!v)} title="Launchpad"><Grid3X3 size={25}/></button>
+      <span className="mac-dock-divider"/>
+      {apps.map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"mac-dock-item "+(isOpen?"running":"")} onClick={()=>openApp(app.id)} title={app.name}><Icon size={25}/><span className="mac-dock-tooltip">{app.name}</span></button>;})}
+      <span className="mac-dock-divider"/>
+      <button className="mac-dock-item" onClick={()=>setSearchOpen(v=>!v)} title="Search"><Search size={24}/><span className="mac-dock-tooltip">Search</span></button>
+    </nav>
+    
   </main>;
 }
 
