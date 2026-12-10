@@ -187,7 +187,7 @@ function WindowContent({ id, onOpen }) {
     <p>For chapter enquiries, collaborations, event partnerships and general communication, reach out through the chapter email.</p>
     <a className="neon-button" href="mailto:csi.vitc@gmail.com">EMAIL THE CHAPTER <ArrowUpRight size={15}/></a>
     <div className="contact-lines"><span>EMAIL</span><strong>csi.vitc@gmail.com</strong><span>INSTITUTION</span><strong>VIT Chennai</strong><span>CHAPTER</span><strong>Computer Society of India · Student Chapter</strong></div>
-    <div className="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17}/></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a><a href="https://github.com/CSI-VITC/CSI-site" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17}/></a></div>
+    <div className="social-links"><a href="https://github.com/CSI-VITC/CSI-site" target="_blank" rel="noreferrer" aria-label="CSI VITC GitHub"><Github size={17}/></a></div>
   </div>;
   const data = modules[id] || modules.about;
   return <div className="module-content">
@@ -313,7 +313,7 @@ function App() {
       <PixelPlanet/>
     </section>
 
-    <div className="desktop-shortcuts">{apps.slice(0,6).map(app=>{const Icon=app.icon;return <button key={app.id} className="shortcut" onDoubleClick={()=>openApp(app.id)} onClick={()=>setActive(app.id)}><span className={"shortcut-icon "+app.color}><Icon size={20}/></span><span>{app.name}</span></button>;})}</div>
+    <div className="desktop-shortcuts">{apps.slice(0,6).map(app=>{const Icon=app.icon;return <button key={app.id} className="shortcut" onDoubleClick={()=>openApp(app.id)} onClick={()=>openApp(app.id)}><span className={"shortcut-icon "+app.color}><Icon size={20}/></span><span>{app.name}</span></button>;})}</div>
 
     <AnimatePresence>{openWindows.filter(id=>!minimized.includes(id)).map(id=><AppWindow key={id} id={id} title={apps.find(a=>a.id===id)?.name || id} active={active===id} onClose={()=>closeApp(id)} onMinimize={()=>minimizeApp(id)} onFocus={()=>setActive(id)} onOpen={openApp}/>)}</AnimatePresence>
 
