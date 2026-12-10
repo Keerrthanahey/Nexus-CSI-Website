@@ -376,6 +376,21 @@ function App() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
 
+  useEffect(() => {
+    const handleDesktopKeys = event => {
+      if ((event.metaKey || event.ctrlKey) && event.code === "Space") {
+        event.preventDefault();
+        setSearchOpen(value => !value);
+      }
+      if (event.key === "Escape") {
+        setLaunchOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleDesktopKeys);
+    return () => window.removeEventListener("keydown", handleDesktopKeys);
+  }, []);
+
   const openApp = id => {
     if (id === "launchpad") { setLaunchOpen(true); return; }
     setOpenWindows(old=>old.includes(id)?old:[...old,id]);
