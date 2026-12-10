@@ -288,12 +288,13 @@ function App() {
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
     
     <header className="system-bar">
-      <div className="system-left"><span className="system-logo">CSI</span><strong>CSI VIT CHENNAI</strong><span className="system-divider">/</span><span className="system-mode">COMPUTER SOCIETY OF INDIA</span></div>
+      <div className="system-left"><span className="system-logo"><img src="/csi-vitc-logo.svg" alt="CSI VIT Chennai logo"/></span><strong>CSI VIT CHENNAI</strong><span className="system-divider">/</span><span className="system-mode">COMPUTER SOCIETY OF INDIA</span></div>
       <div className="system-right"><span className="system-live"><i/> COMMUNITY ONLINE</span><Wifi size={14}/><Battery size={15}/><span className="clock">{clock}</span><button className="icon-button" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button></div>
     </header>
 
     <section className="desktop-content">
       <div className="desktop-copy">
+        <motion.div className="hero-emblem" initial={{opacity:0,scale:.82,rotate:-8}} animate={{opacity:1,scale:1,rotate:0}} transition={{type:"spring",stiffness:110,damping:16,delay:.12}}><span className="emblem-orbit orbit-one"/><span className="emblem-orbit orbit-two"/><img src="/csi-vitc-logo.svg" alt="Computer Society of India VIT Chennai emblem"/><span className="emblem-caption">EST. 1965 · VIT CHENNAI</span></motion.div>
         <motion.div initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.25}} className="desktop-kicker"><span/> COMPUTER SOCIETY OF INDIA · VIT CHENNAI</motion.div>
         <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.35}}>Build the<br/><em>future.</em></motion.h1>
         <motion.p initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:.48}}>A student technology community for curious minds. Discover ideas, explore emerging technologies, build projects and connect with people who make things happen.</motion.p>
