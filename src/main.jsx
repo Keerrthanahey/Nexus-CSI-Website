@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -199,23 +199,126 @@ function WindowContent({ id, onOpen }) {
 
 function TerminalContent({ onOpen }) {
   const [command, setCommand] = useState("");
-  const [history, setHistory] = useState(["CSI VITC SHELL [Version 1.0]", "Type help to explore the chapter.", ""]);
+  const [history, setHistory] = useState(["CSI VITC TERMINAL · zsh-compatible demo shell", "Welcome. This terminal runs local CSI navigation and utility commands.", "Type 'help' to see what you can do.", ""]);
+  const [commandLog, setCommandLog] = useState([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+  const outputRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (outputRef.current) outputRef.current.scrollTop = outputRef.current.scrollHeight;
+  }, [history]);
+
+  const write = (...lines) => setHistory(old => [...old, ...lines, ""]);
   const run = e => {
     e.preventDefault();
-    const value = command.trim().toLowerCase();
-    if (!value) return;
-    let response = "Command not found. Type help to see available commands.";
-    if (value === "help") response = "help · about · domains · projects · events · teams · people · join · contact · clear";
-    else if (value === "clear") { setHistory([]); setCommand(""); return; }
-    else if (["about","domains","projects","events","departments","team","join","contact","files"].includes(value)) { onOpen(value); response = "Opening " + value + "..."; }
-    else if (value === "whoami") response = "A member of a community that builds, learns and connects.";
-    else if (value === "origin") response = "CSI ORIGIN ’26 · 28–29 August 2026 · 24-hour national hackathon.";
-    setHistory(old => [...old, "> " + command, response, ""]);
+    const raw = command.trim();
+    if (!raw) return;
+    const parts = raw.match(/(?:[^\\s"]+|"[^"]*")+/g) || [];
+    const cmd = (parts.shift() || "").toLowerCase();
+    const args = parts.map(part => part.replace(/^"|"$/g, ""));
+    const arg = args.join(" ");
+    setCommandLog(old => [...old, raw]);
+    setHistoryIndex(-1);
+    setHistory(old => [...old, `visitor@csi-vitchennai ~ % ${raw}`]);
+
+    const sectionAliases = {
+      about: "about", domains: "domains", domain: "domains", departments: "departments", teams: "departments",
+      projects: "projects", events: "events", event: "events", people: "team", team: "team",
+      join: "join", contact: "contact", resources: "files", files: "files", terminal: "terminal"
+    };
+    let output = [];
+    if (cmd === "help" || cmd === "man") {
+      output = [
+        "CSI VITC TERMINAL — COMMANDS",
+        "  help                 show this help page",
+        "  ls [apps|links]      list apps or official links",
+        "  open <app>           open a CSI desktop app",
+        "  about | domains      quick CSI information",
+        "  whoami | pwd | date  shell utilities",
+        "  echo <text>          print text",
+        "  history              show recent commands",
+        "  clear                clear terminal output",
+        "  neofetch             show desktop system information",
+        "  github | instagram   open official CSI destinations",
+        "  origin               show CSI ORIGIN information",
+        "  contact              show chapter contact details",
+        "",
+        "TIP: use ↑ and ↓ to navigate command history."
+      ];
+    } else if (cmd === "clear" || cmd === "cls") {
+      setHistory(["CSI VITC TERMINAL · session cleared", ""]);
+      setCommand("");
+      return;
+    } else if (cmd === "ls") {
+      if (args[0] === "links") output = ["https://github.com/CSI-VITC/CSI-site", "https://github.com/Keerrthanahey/Nexus-CSI-Website", "https://www.instagram.com/csi.vitc/", "https://origin.csivitc.online/"];
+      else output = ["Applications:", ...apps.map(app => `  ${app.id.padEnd(14)} — ${app.name}`), "", "Try: open events"];
+    } else if (cmd === "open" || cmd === "launch") {
+      const target = (args[0] || "").toLowerCase();
+      if (sectionAliases[target]) {
+        output = [`Opening ${sectionAliases[target]}…`];
+        onOpen(sectionAliases[target]);
+      } else output = [`No app named "${target}". Run 'ls' to list available apps.`];
+    } else if (sectionAliases[cmd]) {
+      output = [`Opening ${sectionAliases[cmd]}…`];
+      onOpen(sectionAliases[cmd]);
+    } else if (cmd === "whoami") output = ["visitor", "Access: public · Environment: CSI VIT Chennai desktop"];
+    else if (cmd === "pwd") output = ["/Users/visitor/Desktop/CSI-VITC"];
+    else if (cmd === "date") output = [new Date().toString()];
+    else if (cmd === "echo") output = [arg];
+    else if (cmd === "history") output = commandLog.length ? commandLog.map((item, i) => `  ${String(i + 1).padStart(2, " ")}  ${item}`) : ["No previous commands."];
+    else if (cmd === "uname") output = ["CSI-VITC Darwin 26.0.0 WebKit Desktop x86_64"];
+    else if (cmd === "neofetch") output = [
+      "       .----.       visitor@csi-vitc",
+      "      / .--. \\      ----------------",
+      "     / /    \\ \\     OS: CSI Desktop",
+      "     | | CSI | |     Host: VIT Chennai",
+      "     \\ \\____/ /     Shell: csi-zsh 1.0",
+      "      '------'      Apps: 10 · Network: online",
+      "                     Theme: Midnight Glass"
+    ];
+    else if (cmd === "about") output = ["Computer Society of India · VIT Chennai", "A student technology community to learn, build and connect."];
+    else if (cmd === "domains") output = ["Software & Web · AI & Data Science · Cybersecurity · Cloud & Networks · Emerging Tech · Design & Product"];
+    else if (cmd === "origin") output = ["CSI ORIGIN ’26 · 28–29 August 2026", "24-hour national hackathon · VIT Chennai", "More: https://origin.csivitc.online/"];
+    else if (cmd === "contact") output = ["Email: csi.vitc@gmail.com", "Instagram: https://www.instagram.com/csi.vitc/"];
+    else if (cmd === "github") { output = ["Opening CSI VITC website repository…"]; window.open("https://github.com/Keerrthanahey/Nexus-CSI-Website", "_blank", "noopener,noreferrer"); }
+    else if (cmd === "instagram") { output = ["Opening @csi.vitc…"]; window.open("https://www.instagram.com/csi.vitc/", "_blank", "noopener,noreferrer"); }
+    else if (cmd === "sudo") output = ["visitor is not in the sudoers file. This incident will be reported to the CSI committee. (just kidding)"];
+    else if (cmd === "exit" || cmd === "quit") output = ["This terminal is part of the CSI desktop. Close it using the red window control."];
+    else output = [`zsh: command not found: ${cmd}`, "Run 'help' to see supported commands."];
+    write(...output);
     setCommand("");
   };
-  return <div className="terminal-content"><div className="module-eyebrow">CSI SHELL / INTERACTIVE</div>
-    <div className="terminal-output">{history.map((line,i)=><div key={i}>{line || "\u00a0"}</div>)}</div>
-    <form onSubmit={run} className="terminal-form"><span>csi@vitc:~$</span><input value={command} onChange={e=>setCommand(e.target.value)} autoFocus placeholder="type a command..." aria-label="Terminal command"/></form>
+
+  const handleKeyDown = e => {
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!commandLog.length) return;
+      const next = historyIndex < 0 ? commandLog.length - 1 : Math.max(0, historyIndex - 1);
+      setHistoryIndex(next);
+      setCommand(commandLog[next]);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyIndex < 0) return;
+      const next = historyIndex + 1;
+      if (next >= commandLog.length) { setHistoryIndex(-1); setCommand(""); }
+      else { setHistoryIndex(next); setCommand(commandLog[next]); }
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      const matches = apps.map(app => app.id).filter(id => id.startsWith(command.trim().toLowerCase()));
+      if (matches.length === 1) setCommand(matches[0]);
+    }
+  };
+
+  return <div className="terminal-content" onClick={() => inputRef.current?.focus()}>
+    <div className="terminal-topline"><div><span className="terminal-led"/><span className="terminal-led amber"/><span className="terminal-led green"/></div><span>zsh — visitor@csi-vitc — 80×24</span><span className="terminal-online">● LOCAL SHELL</span></div>
+    <div className="terminal-output" ref={outputRef} role="log" aria-live="polite">{history.map((line,i)=><div className={line.startsWith("visitor@") ? "terminal-command-line" : "terminal-response-line"} key={i}>{line || "\u00a0"}</div>)}</div>
+    <form onSubmit={run} className="terminal-form">
+      <span className="terminal-prompt">visitor@csi-vitc <b>~</b> %</span>
+      <input ref={inputRef} value={command} onChange={e=>setCommand(e.target.value)} onKeyDown={handleKeyDown} autoComplete="off" autoCapitalize="off" spellCheck="false" placeholder="enter a command…" aria-label="Terminal command"/>
+      <button type="submit" aria-label="Run command"><ArrowUpRight size={15}/></button>
+    </form>
+    <div className="terminal-footnote"><span>↑↓ HISTORY</span><span>TAB AUTOCOMPLETE</span><span>HELP FOR COMMANDS</span></div>
   </div>;
 }
 
