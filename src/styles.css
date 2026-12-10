@@ -311,3 +311,61 @@
  .app-window.maximized{inset:39px 8px 83px}.mac-desktop-brand{top:43%}
 }
 @media(max-width:520px){.mac-desktop-icons{display:grid;grid-template-columns:repeat(2,66px);grid-auto-rows:62px;align-content:start}.mac-clock{font-size:10px}.mac-menu-right{gap:9px}.mac-wallpaper-mark{width:145px;height:145px}}
+
+
+/* macOS-inspired ambient desktop polish */
+.desktop{
+  background:
+    radial-gradient(ellipse at 18% 78%,rgba(38,73,143,.34),transparent 42%),
+    radial-gradient(ellipse at 82% 22%,rgba(31,111,155,.24),transparent 38%),
+    radial-gradient(ellipse at 52% 48%,rgba(78,61,139,.18),transparent 48%),
+    linear-gradient(135deg,#080b14 0%,#111a2d 48%,#080d19 100%);
+}
+.desktop:after{
+  content:"";position:absolute;inset:31px 0 0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(600px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(135,190,255,.10),transparent 68%),
+    linear-gradient(120deg,transparent 20%,rgba(255,255,255,.018) 48%,transparent 72%);
+  mix-blend-mode:screen;
+}
+.wallpaper-grid{opacity:.12;background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 12%,transparent 82%);animation:grid-breathe 12s ease-in-out infinite alternate}
+.wallpaper-glow{opacity:.68;filter:blur(115px);will-change:transform,opacity}
+.glow-cyan{animation:orb-drift-a 19s ease-in-out infinite alternate}
+.glow-purple{animation:orb-drift-b 23s ease-in-out infinite alternate}
+@keyframes orb-drift-a{0%{transform:translate3d(0,0,0) scale(.92)}100%{transform:translate3d(-65px,42px,0) scale(1.16)}}
+@keyframes orb-drift-b{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(70px,-46px,0) scale(.9)}}
+@keyframes grid-breathe{0%{opacity:.07}100%{opacity:.16}}
+.mac-wallpaper-mark{position:relative;animation:wallpaper-float 9s ease-in-out infinite}
+.mac-wallpaper-mark:before,.mac-wallpaper-mark:after{animation:wallpaper-rays 16s linear infinite}
+.mac-wallpaper-mark:after{animation-direction:reverse}
+.mac-wallpaper-mark img{transition:opacity .5s,filter .5s;opacity:.24;filter:grayscale(1) brightness(2.2) drop-shadow(0 0 22px rgba(160,190,255,.22))}
+@keyframes wallpaper-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wallpaper-rays{to{rotate:360deg}}
+.mac-desktop-icon{transition:background .2s,border-color .2s,transform .22s cubic-bezier(.2,.8,.2,1)}
+.mac-desktop-icon:hover{transform:translateY(-2px)}
+.mac-file-icon{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s}
+.mac-desktop-icon:hover .mac-file-icon{transform:scale(1.1) rotate(-3deg);box-shadow:0 12px 26px rgba(0,0,0,.36),0 0 20px rgba(148,190,255,.16);filter:brightness(1.14)}
+.mac-dock{gap:8px;padding:9px 13px 10px;transform:translateX(-50%);transition:background .25s,border-color .25s,box-shadow .25s}
+.mac-dock:hover{background:linear-gradient(180deg,rgba(250,251,255,.24),rgba(193,202,226,.13));border-color:rgba(255,255,255,.3);box-shadow:0 22px 60px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.3)}
+.mac-dock-item{transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s}
+.mac-dock-item:hover{transform:translateY(-15px) scale(1.28);filter:brightness(1.22) saturate(1.15);box-shadow:0 12px 24px rgba(0,0,0,.32),0 0 18px rgba(170,205,255,.18)}
+.mac-dock:has(.mac-dock-item:hover) .mac-dock-item:not(:hover){transform:translateY(-3px) scale(1.04)}
+.mac-dock-item:has(+.mac-dock-item:hover),.mac-dock-item:hover+.mac-dock-item{transform:translateY(-8px) scale(1.15)}
+.mac-dock-item:focus-visible,.mac-desktop-icon:focus-visible,.mac-menu-left button:focus-visible,.mac-status:focus-visible{outline:2px solid rgba(190,215,255,.9);outline-offset:3px}
+.app-window{backdrop-filter:blur(32px) saturate(145%);-webkit-backdrop-filter:blur(32px) saturate(145%);box-shadow:0 38px 120px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.045)}
+.window-titlebar{cursor:grab}
+.window-titlebar:active{cursor:grabbing}
+.launchpad{box-shadow:0 35px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.12)}
+.launch-item{transition:transform .2s,background .2s}
+.launch-item:hover{transform:translateY(-4px);background:rgba(255,255,255,.075)}
+.launch-item:hover .app-icon{box-shadow:0 14px 28px rgba(0,0,0,.32),0 0 22px rgba(151,190,255,.18)}
+.search-panel{box-shadow:0 22px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08)}
+@media(max-width:800px){
+  .desktop:after{inset:31px 0 0}
+  .mac-dock{gap:4px;padding:7px 8px 8px}
+  .mac-dock-item:hover{transform:translateY(-6px) scale(1.06)}
+}
+@media(prefers-reduced-motion:reduce){
+  .wallpaper-grid,.wallpaper-glow,.mac-wallpaper-mark,.mac-wallpaper-mark:before,.mac-wallpaper-mark:after{animation:none!important}
+  .mac-desktop-icon,.mac-file-icon,.mac-dock-item{transition:none!important}
+}
