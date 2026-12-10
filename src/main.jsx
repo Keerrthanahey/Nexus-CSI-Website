@@ -26,6 +26,18 @@ const apps = [
   { id: "nova", name: "Nova", short: "CSI NOVA", icon: Bot, color: "blue", hint: "Ask about CSI VIT Chennai" }
 ];
 
+const iconSources = {
+  about: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/Finder.png",
+  domains: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/Domains.jpg",
+  events: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/Calendar.png",
+  projects: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/VSCode.svg",
+  team: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/Notion.png",
+  contact: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/Mail.png",
+  terminal: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/Terminal.png",
+  launchpad: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/launchpad.png",
+  csi: "https://raw.githubusercontent.com/CSI-VITC/CSI-site/main/public/icons/CSI.png"
+};
+
 const modules = {
   about: {
     eyebrow: "CSI / 01 — WHO WE ARE",
@@ -403,7 +415,7 @@ function Launchpad({ open, onClose, onOpen }) {
   return <AnimatePresence>{open && <motion.div className="launchpad-overlay" initial={{opacity:0,backdropFilter:"blur(0px)"}} animate={{opacity:1,backdropFilter:"blur(18px)"}} exit={{opacity:0}} onClick={onClose}>
     <motion.div className="launchpad" initial={{y:24,scale:.96}} animate={{y:0,scale:1}} exit={{y:18,scale:.97}} onClick={e=>e.stopPropagation()}>
       <div className="launchpad-head"><div><span className="module-eyebrow">CSI APPLICATION GRID</span><h2>Explore CSI<span>.</span></h2></div><button className="icon-button" onClick={onClose}><X size={18}/></button></div>
-      <div className="launch-grid">{apps.map(app=>{const Icon=app.icon;return <button key={app.id} className="launch-item" onClick={()=>{onOpen(app.id);onClose();}}><span className={"app-icon "+app.color}><Icon size={23}/></span><strong>{app.name}</strong><small>{app.short}</small></button>;})}</div>
+      <div className="launch-grid">{apps.map(app=>{const Icon=app.icon;return <button key={app.id} className="launch-item" onClick={()=>{onOpen(app.id);onClose();}}><span className={"app-icon "+app.color}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={23}/>}</span><strong>{app.name}</strong><small>{app.short}</small></button>;})}</div>
     </motion.div>
   </motion.div>}</AnimatePresence>;
 }
@@ -482,7 +494,7 @@ function App() {
     </header>
 
     <div className="mac-desktop-icons">
-      {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files","journey","gallery","nova"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}><Icon size={25}/></span><span>{app.name}</span></button>;})}
+      {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files","journey","gallery","nova"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}</span><span>{app.name}</span></button>;})}
     </div>
 
     <div className="mac-desktop-brand" aria-hidden="true">
@@ -499,9 +511,9 @@ function App() {
 
 
     <nav className="mac-dock" aria-label="macOS application dock">
-      <button className="mac-dock-item launchpad-item" onClick={()=>setLaunchOpen(v=>!v)} title="Launchpad"><Grid3X3 size={25}/></button>
+      <button className="mac-dock-item launchpad-item" onClick={()=>setLaunchOpen(v=>!v)} title="Launchpad">{iconSources.launchpad ? <img src={iconSources.launchpad} alt="" draggable="false"/> : <Grid3X3 size={25}/>}<span className="mac-dock-tooltip">Launchpad</span></button>
       <span className="mac-dock-divider"/>
-      {apps.map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"mac-dock-item "+(isOpen?"running":"")} onClick={()=>openApp(app.id)} title={app.name}><Icon size={25}/><span className="mac-dock-tooltip">{app.name}</span></button>;})}
+      {apps.filter(app=>["about","domains","events","projects","terminal"].includes(app.id)).map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"mac-dock-item "+(isOpen?"running":"")} onClick={()=>openApp(app.id)} title={app.name}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}<span className="mac-dock-tooltip">{app.name}</span></button>;})}
       <span className="mac-dock-divider"/>
       <button className="mac-dock-item" onClick={()=>setSearchOpen(v=>!v)} title="Search"><Search size={24}/><span className="mac-dock-tooltip">Search</span></button>
     </nav>
