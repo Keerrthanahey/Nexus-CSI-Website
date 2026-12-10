@@ -5,7 +5,7 @@ import {
   Terminal, Folder, CalendarDays, Code2, Users, Layers3, Mail, Search,
   Wifi, Battery, Command, X, Minus, Maximize2, ArrowUpRight, Github,
   Monitor, Grid3X3, ChevronRight, Cpu, Sparkles, Globe2, FileText, Settings2,
-  GraduationCap, Network, Lightbulb, Trophy, BookOpen, BriefcaseBusiness,
+  GraduationCap, Network, Lightbulb, Trophy, BookOpen, BriefcaseBusiness, Image, Bot, Bookmark, Filter,
   ExternalLink, Rocket, ShieldCheck, Palette, Megaphone, Instagram, Linkedin
 } from "lucide-react";
 import "./styles.css";
@@ -20,7 +20,10 @@ const apps = [
   { id: "join", name: "Join CSI", short: "MEMBERSHIP", icon: GraduationCap, color: "yellow", hint: "Get involved" },
   { id: "contact", name: "Contact", short: "CONNECT", icon: Mail, color: "cyan", hint: "Reach the chapter" },
   { id: "terminal", name: "Terminal", short: "TERMINAL", icon: Terminal, color: "terminal", hint: "Explore by command" },
-  { id: "files", name: "Resources", short: "RESOURCES", icon: Folder, color: "yellow", hint: "Useful links and archives" }
+  { id: "files", name: "Resources", short: "RESOURCES", icon: Folder, color: "yellow", hint: "Search guides and learning material" },
+  { id: "journey", name: "Journey", short: "TIMELINE", icon: Rocket, color: "violet", hint: "Chapter milestones and moments" },
+  { id: "gallery", name: "Gallery", short: "GALLERY", icon: Image, color: "pink", hint: "Chapter moments and highlights" },
+  { id: "nova", name: "Nova", short: "CSI NOVA", icon: Bot, color: "blue", hint: "Ask about CSI VIT Chennai" }
 ];
 
 const modules = {
@@ -224,7 +227,7 @@ function TerminalContent({ onOpen }) {
 
     const sectionAliases = {
       about: "about", domains: "domains", domain: "domains", departments: "departments", teams: "departments",
-      projects: "projects", events: "events", event: "events", people: "team", team: "team",
+      projects: "projects", events: "events", event: "events", journey: "journey", gallery: "gallery", nova: "nova", resources: "files", people: "team", team: "team",
       join: "join", contact: "contact", resources: "files", files: "files", terminal: "terminal"
     };
     let output = [];
@@ -426,7 +429,7 @@ function App() {
     </header>
 
     <div className="mac-desktop-icons">
-      {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}><Icon size={25}/></span><span>{app.name}</span></button>;})}
+      {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files","journey","gallery","nova"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}><Icon size={25}/></span><span>{app.name}</span></button>;})}
     </div>
 
     <div className="mac-desktop-brand" aria-hidden="true">
