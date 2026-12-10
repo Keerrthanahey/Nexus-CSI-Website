@@ -176,6 +176,55 @@ function CardGrid({ cards }) {
   })}</div>;
 }
 
+
+function JourneyContent() {
+  const milestones = [
+    {year:"1965",title:"CSI established",text:"The Computer Society of India was registered on 6 March 1965, creating a national professional community for computing and information technology."},
+    {year:"VIT CHENNAI",title:"Student chapter",text:"The CSI VIT Chennai student chapter brings students together through technical learning, events, projects and peer collaboration."},
+    {year:"2026",title:"CSI ORIGIN ’26",text:"The chapter’s flagship national 24-hour hackathon was held on 28–29 August 2026 as part of TechnoVIT."}
+  ];
+  return <div className="module-content journey-content"><div className="module-eyebrow">CHAPTER HISTORY / MILESTONES</div><h2 className="special-heading">A timeline of <em>learning together.</em></h2><p className="special-intro">A growing record of the community, its programmes and the moments that bring CSI VIT Chennai together.</p><div className="journey-list">{milestones.map((m,i)=><article className="journey-item" key={m.year}><span className="journey-dot">{String(i+1).padStart(2,"0")}</span><div><span className="journey-year">{m.year}</span><h3>{m.title}</h3><p>{m.text}</p></div></article>)}</div><p className="content-note">More chapter milestones can be added as dates and event records are confirmed.</p></div>;
+}
+
+function GalleryContent() {
+  const [filter,setFilter]=useState("All");
+  const categories=["All","Events","Workshops","Hackathons","Technical","Team"];
+  const items=[
+    {type:"Workshops",title:"Hands-on workshops",desc:"Learning sessions, demonstrations and guided practice.",mark:"01",tone:"gallery-cyan"},
+    {type:"Hackathons",title:"Hackathons & challenges",desc:"Teamwork, problem-solving and prototype showcases.",mark:"02",tone:"gallery-violet"},
+    {type:"Technical",title:"Technical sessions",desc:"Talks, tool walkthroughs and emerging technology.",mark:"03",tone:"gallery-blue"},
+    {type:"Team",title:"People behind the chapter",desc:"Organising teams, volunteers and community moments.",mark:"04",tone:"gallery-pink"},
+    {type:"Events",title:"Chapter events",desc:"Highlights from CSI VIT Chennai activities.",mark:"05",tone:"gallery-purple"},
+    {type:"Technical",title:"Projects & demos",desc:"Student ideas, experiments and technical showcases.",mark:"06",tone:"gallery-green"}
+  ];
+  const shown=filter==="All"?items:items.filter(x=>x.type===filter);
+  return <div className="module-content gallery-content"><div className="module-eyebrow">CSI VITC / MOMENTS ARCHIVE</div><h2 className="special-heading">Chapter <em>Gallery.</em></h2><p className="special-intro">Workshops, hackathons, team moments and technical milestones from CSI VIT Chennai.</p><div className="gallery-filters">{categories.map(c=><button key={c} className={filter===c?"active":""} onClick={()=>setFilter(c)}>{c}</button>)}</div><div className="gallery-grid">{shown.map(item=><article className="gallery-card" key={item.mark}><div className={"gallery-art "+item.tone}><span>CSI / VITC</span><strong>{item.mark}</strong><i/></div><div className="gallery-card-copy"><small>{item.type.toUpperCase()}</small><h3>{item.title}</h3><p>{item.desc}</p></div></article>)}</div><p className="content-note">These are gallery categories and visual placeholders. Replace them with approved CSI VIT Chennai event photographs when available.</p></div>;
+}
+
+function NovaContent({onOpen}) {
+  const [question,setQuestion]=useState(""); const [answer,setAnswer]=useState("");
+  const ask=()=>{const q=question.toLowerCase();let a="I can help you explore CSI VIT Chennai. Try asking about the chapter, domains, events, projects, resources or how to get involved.";if(q.includes("origin")||q.includes("hackathon"))a="CSI ORIGIN ’26 was the chapter’s flagship national 24-hour hackathon, held on 28–29 August 2026 as part of TechnoVIT. Open the Events app for details.";else if(q.includes("domain")||q.includes("track"))a="Explore Software & Web, AI & Data Science, Cybersecurity, Cloud & Networks, Emerging Tech, and Design & Product in the Domains app.";else if(q.includes("join")||q.includes("member")||q.includes("volunteer"))a="Start by attending a CSI event, contributing to a project or volunteering in technical, events, design and outreach activities. Open Join CSI for ways to participate.";else if(q.includes("contact")||q.includes("email"))a="Reach the chapter at csi.vitc@gmail.com or follow @csi.vitc on Instagram.";else if(q.includes("resource")||q.includes("learn"))a="Open Resources for starter guides, learning roadmaps, event preparation and useful chapter links.";else if(q.includes("about")||q.includes("csi"))a="CSI is a not-for-profit professional society registered on 6 March 1965. The VIT Chennai student chapter creates opportunities for technical learning, collaboration and community.";setAnswer(a);};
+  return <div className="module-content nova-content"><div className="module-eyebrow">CSI NOVA / CHAPTER GUIDE</div><div className="nova-orb"><Bot size={30}/></div><h2 className="special-heading">Hey, I’m <em>Nova.</em></h2><p className="special-intro">Your guide to CSI VIT Chennai. Ask about chapter activities, technology domains, events or getting involved.</p><div className="nova-suggestions">{["What is CSI?","Tell me about ORIGIN","What domains can I explore?","How can I volunteer?"].map(q=><button key={q} onClick={()=>{setQuestion(q);setAnswer("");}}>{q}<ArrowUpRight size={13}/></button>)}</div><form className="nova-form" onSubmit={e=>{e.preventDefault();ask();}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask Nova about CSI…" aria-label="Ask Nova"/><button type="submit" disabled={!question.trim()}>ASK <ArrowUpRight size={14}/></button></form>{answer&&<div className="nova-answer"><span>NOVA / RESPONSE</span><p>{answer}</p><button onClick={()=>onOpen(answer.includes("Events")?"events":answer.includes("Domains")?"domains":answer.includes("Resources")?"files":"join")}>OPEN RELATED SECTION <ChevronRight size={13}/></button></div>}<p className="content-note">Nova uses the chapter information published on this website; it is a local guide, not a live AI service.</p></div>;
+}
+
+function ResourceHub() {
+  const [query,setQuery]=useState(""); const [category,setCategory]=useState("All"); const [saved,setSaved]=useState([]);
+  const resources=[
+    {cat:"Getting Started",title:"CSI Nova AI Guide",desc:"Ask about chapter events, domains, registration and learning paths.",url:"#nova"},
+    {cat:"Web",title:"Web Development Roadmap",desc:"HTML, CSS, React and modern frontend fundamentals.",url:"https://developer.mozilla.org/en-US/docs/Learn"},
+    {cat:"Programming",title:"Python for Beginners",desc:"Core syntax and problem-solving foundations.",url:"https://docs.python.org/3/tutorial/"},
+    {cat:"AI/ML",title:"AI & ML Starter Path",desc:"Concepts and tools for getting started with machine learning.",url:"https://developers.google.com/machine-learning"},
+    {cat:"Events",title:"Hackathon Preparation",desc:"Team formation, Git workflow and demo preparation.",url:"https://docs.github.com/en/get-started"},
+    {cat:"CP",title:"Competitive Programming",desc:"Practice problems and programming contest preparation.",url:"https://cp-algorithms.com/"},
+    {cat:"Cybersecurity",title:"Cybersecurity Fundamentals",desc:"Start with networking, web security and defensive basics.",url:"https://owasp.org/www-project-top-ten/"},
+    {cat:"Mobile",title:"App Development Track",desc:"Explore mobile application development foundations.",url:"https://developer.android.com/guide"},
+    {cat:"Interview",title:"Interview Preparation",desc:"Data structures, algorithms and technical interview practice.",url:"https://leetcode.com/"},
+    {cat:"Chapter",title:"CSI India",desc:"The national society, its history, divisions and activities.",url:"https://www.csi-india.org/"}
+  ];
+  const cats=["All",...new Set(resources.map(r=>r.cat))]; const shown=resources.filter(r=>(category==="All"||r.cat===category)&&(`${r.title} ${r.desc} ${r.cat}`).toLowerCase().includes(query.toLowerCase()));
+  return <div className="module-content resource-content"><div className="module-eyebrow">LEARNING & TOOLS / RESOURCE DIRECTORY</div><h2 className="special-heading">Chapter <em>Resource Hub.</em></h2><p className="special-intro">Curated roadmaps, workshop preparation and useful learning material — searchable by topic.</p><div className="resource-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search resources, domains, topics…"/></div><div className="resource-filters">{cats.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="resource-grid">{shown.map(r=><article className="resource-card" key={r.title}><small>{r.cat.toUpperCase()}</small><h3>{r.title}</h3><p>{r.desc}</p><div><a href={r.url} target={r.url.startsWith("http")?"_blank":undefined} rel={r.url.startsWith("http")?"noreferrer":undefined}>{r.url==="#nova"?"ASK NOVA":"OPEN RESOURCE"} <ArrowUpRight size={12}/></a><button className={saved.includes(r.title)?"saved":""} onClick={()=>setSaved(old=>old.includes(r.title)?old.filter(x=>x!==r.title):[...old,r.title])}><Bookmark size={12}/>{saved.includes(r.title)?"SAVED":"SAVE"}</button></div></article>)}</div><p className="resource-count">{shown.length} resources · {saved.length} saved in this session</p></div>;
+}
+
 function WindowContent({ id, onOpen }) {
   if (id === "terminal") return <TerminalContent onOpen={onOpen}/>;
   if (id === "contact") return <div className="contact-panel">
