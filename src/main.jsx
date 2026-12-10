@@ -33,7 +33,9 @@ const modules = {
     cards: [
       { icon: Globe2, title: "A national community", text: "CSI was registered on 6 March 1965. It works to advance the theory and practice of computer science, engineering and information technology in India." },
       { icon: Lightbulb, title: "Learn by doing", text: "Technical talks, workshops, conferences, competitions and projects help students turn curiosity into practical skills." },
-      { icon: Network, title: "Connect disciplines", text: "A community that brings students, professionals, researchers and industry together to exchange knowledge and ideas." }
+      { icon: Network, title: "Connect disciplines", text: "A community that brings students, professionals, researchers and industry together to exchange knowledge and ideas." },
+      { icon: Layers3, title: "Five national divisions", text: "CSI’s technical structure spans Systems, Software, Applications, Communications, and Education & Research." },
+      { icon: GraduationCap, title: "Student development", text: "Student branches create opportunities for technical talks, seminars, conferences, training programmes, programming contests and practical learning." }
     ],
     tags: ["Computer Science", "Technology", "Research", "Community"]
   },
@@ -73,7 +75,7 @@ const modules = {
     metric: "24H",
     metricLabel: "ORIGIN HACKATHON",
     cards: [
-      { icon: Trophy, title: "CSI ORIGIN ’26", text: "CSI VIT Chennai's flagship national 24-hour hackathon, held on 28–29 August 2026 as part of TechnoVIT. It brought student innovators together to build, collaborate and present working solutions.", link: "https://origin.csivitc.online/", linkLabel: "Explore ORIGIN" },
+      { icon: Trophy, title: "CSI ORIGIN ’26", text: "CSI VIT Chennai's flagship national 24-hour hackathon, held on 28–29 August 2026 as part of TechnoVIT. The 2026 edition reported 3,500+ registrations, 97 teams attending on-site, 15 finalist teams and two winning teams.", link: "https://origin.csivitc.online/", linkLabel: "Explore ORIGIN" },
       { icon: Lightbulb, title: "Workshops & masterclasses", text: "Hands-on sessions designed to make complex tools and technologies easier to explore through guided practice." },
       { icon: Users, title: "Talks & community events", text: "Meet practitioners, hear different perspectives, exchange ideas and grow your network." },
       { icon: Code2, title: "Challenges & hackathons", text: "Team up, solve real-world problems, prototype quickly and take your ideas from concept to demo." }
