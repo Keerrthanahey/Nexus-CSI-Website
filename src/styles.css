@@ -60,3 +60,6 @@
 @media(max-width:900px){.module-content{padding:25px 24px 18px;gap:14px}.module-main{margin:10px 0 2px}.info-grid{gap:8px}.info-card{padding:12px;min-height:105px}}
 @media(max-width:650px){.cursor-aura{display:none}.module-content{padding:20px 17px 16px;gap:12px}.module-main{margin:8px 0 0}.module-copy h2{font-size:27px}.info-grid{grid-template-columns:1fr;gap:8px}.info-card{min-height:0;padding:11px}.info-icon{width:25px;height:25px;margin-bottom:6px}.info-card h3{font-size:11px}.info-card p{font-size:9px}.module-bottom{margin-top:4px}.dock{overflow-x:auto;justify-content:flex-start}.contact-panel{padding:25px 20px}.contact-lines{grid-template-columns:80px 1fr;font-size:7px}}
 @media(prefers-reduced-motion:reduce){.info-card,.info-card:before,.social-links a{transition:none!important}}
+
+.planet-wrap{transform:translate3d(calc((50vw - var(--pointer-x,50vw)) * .025),calc((50vh - var(--pointer-y,50vh)) * .025),0);transition:transform .18s ease-out}
+@media(max-width:650px){.planet-wrap{transform:none}}
