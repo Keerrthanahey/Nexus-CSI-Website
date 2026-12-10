@@ -295,7 +295,7 @@ function App() {
   return <main className="desktop">
     <div className="cursor-aura" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
-    <div className="star-field" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:(i*37%97)+"%",top:(i*61%91)+"%",animationDelay:(i%8)*-.4+"s"}/>)}</div>
+    <div className="star-field" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:(i*37%97)+"%",top:(i*61%91)+"%",animationDelay:(i%8)*-.4+"s"}}/>)}</div>
     <header className="system-bar">
       <div className="system-left"><span className="system-logo">CSI</span><strong>CSI VIT CHENNAI</strong><span className="system-divider">/</span><span className="system-mode">COMPUTER SOCIETY OF INDIA</span></div>
       <div className="system-right"><span className="system-live"><i/> COMMUNITY ONLINE</span><Wifi size={14}/><Battery size={15}/><span className="clock">{clock}</span><button className="icon-button" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button></div>
