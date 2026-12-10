@@ -226,6 +226,10 @@ function ResourceHub() {
 }
 
 function WindowContent({ id, onOpen }) {
+  if (id === "journey") return <JourneyContent/>;
+  if (id === "gallery") return <GalleryContent/>;
+  if (id === "nova") return <NovaContent onOpen={onOpen}/>;
+  if (id === "files") return <ResourceHub/>;
   if (id === "terminal") return <TerminalContent onOpen={onOpen}/>;
   if (id === "contact") return <div className="contact-panel">
     <div className="module-eyebrow">OPEN CHANNEL / 09 — CONTACT CSI VITC</div>
