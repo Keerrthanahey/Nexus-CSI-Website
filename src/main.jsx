@@ -678,21 +678,22 @@ function App() {
       <button onClick={()=>openApp("contact")}>CONTACT</button>
     </nav>
     <section className="mac-desktop-brand hero-stage">
-      <div className="hero-identity">
-        <span className="hero-identity-mark"><img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai"/></span>
-        <span className="hero-identity-copy">COMPUTER SOCIETY OF INDIA <i/> VIT CHENNAI</span>
+      <div className="hero-center-lockup">
+        <button className="hero-emblem-button" type="button" onClick={()=>openApp("about")} aria-label="Explore CSI VIT Chennai">
+          <span className="hero-emblem-orbit orbit-a" aria-hidden="true"/>
+          <span className="hero-emblem-orbit orbit-b" aria-hidden="true"/>
+          <span className="hero-emblem-halo" aria-hidden="true"/>
+          <img className="hero-emblem-image" src="./csi-vitc-logo.svg" alt="CSI VIT Chennai logo"/>
+        </button>
+        <div className="hero-center-title">COMPUTER SOCIETY <span>OF INDIA</span></div>
+        <div className="hero-center-campus">VIT CHENNAI</div>
+        <p className="hero-description">A community to learn, build, innovate and shape what's next.</p>
+        <div className="hero-actions">
+          <button className="hero-primary" onClick={()=>openApp("events")}>EXPLORE EVENTS <ArrowUpRight size={14}/></button>
+          <button className="hero-secondary" onClick={()=>openApp("join")}>JOIN THE TEAM <ArrowUpRight size={14}/></button>
+        </div>
+        <span className="hero-scroll-cue">SCROLL TO EXPLORE <i/></span>
       </div>
-      <button className="hero-wordmark" type="button" onClick={()=>openApp("about")} aria-label="Explore CSI VIT Chennai">
-        <span className="hero-wordmark-main" data-text="CSI">CSI</span>
-        <span className="hero-wordmark-campus">VIT CHENNAI</span>
-        <span className="hero-wordmark-caption">COMPUTER SOCIETY OF INDIA</span>
-      </button>
-      <p className="hero-description">Advancing computer science and information technology through<br/> innovation, excellence, and community.</p>
-      <div className="hero-actions">
-        <button className="hero-primary" onClick={()=>openApp("events")}>EXPLORE EVENTS <ArrowUpRight size={14}/></button>
-        <button className="hero-secondary" onClick={()=>openApp("join")}>JOIN THE TEAM <ArrowUpRight size={14}/></button>
-      </div>
-      <span className="hero-scroll-cue">SCROLL TO EXPLORE <i/></span>
     </section>
     <div className="hero-marquee" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><span key={i}>INNOVATE <b>✳</b> INSPIRE <b>✳</b> DEVELOP <b>✳</b> EMPOWER <b>✳</b></span>)}</div></div>
 
