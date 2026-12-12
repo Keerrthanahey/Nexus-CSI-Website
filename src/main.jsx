@@ -121,7 +121,7 @@ const modules = {
     metric: "CSI",
     metricLabel: "VIT CHENNAI",
     cards: [
-      { icon: User, title: "Yeswanth Ram", text: "Tech Lead — the CSI-site reference lists Yeswanth Ram in the technical leadership team.", link: "https://www.linkedin.com/in/yeswanth-ram-jp/", linkLabel: "View LinkedIn" },
+      { icon: Users, title: "Yeswanth Ram", text: "Tech Lead — the CSI-site reference lists Yeswanth Ram in the technical leadership team.", link: "https://www.linkedin.com/in/yeswanth-ram-jp/", linkLabel: "View LinkedIn" },
       { icon: GraduationCap, title: "Student leadership", text: "Student leaders coordinate chapter initiatives, build teams and create opportunities for peers." },
       { icon: BookOpen, title: "Faculty & mentors", text: "Faculty guidance and industry perspectives help students learn with direction and context." },
       { icon: Users, title: "Members & volunteers", text: "The community that brings ideas to life—by participating, volunteering, building and sharing." }
