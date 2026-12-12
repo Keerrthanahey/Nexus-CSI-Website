@@ -562,3 +562,47 @@
   .mac-wallpaper-mark,.mac-wallpaper-mark img,.logo-interaction-hint{transition:none!important}
   .logo-energy-ring:before,.logo-energy-ring:after{animation:none!important}
 }
+
+
+/* Reference CSI macOS dock: spring magnification, frosted tray and floating labels. */
+.mac-dock{
+  bottom:22px;height:70px;min-height:70px;max-width:calc(100vw - 24px);
+  display:flex;align-items:flex-end;gap:4px;padding:10px;
+  border-radius:26px;background:rgba(30,30,30,.64);
+  border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 20px 42px -10px rgba(0,0,0,.78),0 0 0 1px rgba(0,0,0,.12);
+  overflow:visible;
+}
+.dock-icon-wrap{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mac-dock .mac-dock-item{
+  flex:0 0 auto;min-width:50px;min-height:50px;width:50px;height:50px;
+  margin:0 4px;border-radius:14px;overflow:hidden;transform-origin:bottom center;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;border:0;box-shadow:0 4px 10px rgba(0,0,0,.32);
+  transition:filter .18s ease,box-shadow .18s ease;
+}
+.mac-dock .mac-dock-item:hover{transform:none;filter:brightness(1.12);box-shadow:0 8px 20px rgba(0,0,0,.38)}
+.mac-dock .mac-dock-item img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.mac-dock .mac-dock-item.running:after{bottom:-8px}
+.mac-dock-divider{height:48px;align-self:center;margin:0 3px;background:rgba(255,255,255,.18)}
+.dock-icon-wrap .mac-dock-tooltip{
+  position:absolute;top:-54px;bottom:auto;left:50%;z-index:100;
+  padding:8px 15px;border-radius:10px;
+  background:rgba(22,22,24,.78);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.96);font:500 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  box-shadow:0 10px 22px rgba(0,0,0,.48);white-space:nowrap;pointer-events:none;
+  opacity:0;transform:translate(-50%,10px) scale(.92);
+  transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1);
+}
+.dock-icon-wrap .mac-dock-tooltip.visible{opacity:1;transform:translate(-50%,0) scale(1)}
+@media(max-width:760px){
+  .mac-dock{bottom:12px;height:64px;min-height:64px;gap:2px;padding:7px 8px}
+  .mac-dock .mac-dock-item{min-width:40px;min-height:40px;margin:0 2px;border-radius:11px}
+  .mac-dock .mac-dock-item img{border-radius:11px}
+  .mac-dock-divider{height:32px}
+  .dock-icon-wrap .mac-dock-tooltip{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .mac-dock .mac-dock-item,.dock-icon-wrap .mac-dock-tooltip{transition:none!important}
+}
