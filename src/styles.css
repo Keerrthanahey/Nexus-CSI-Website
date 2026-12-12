@@ -1189,3 +1189,64 @@
 @media(prefers-reduced-motion:reduce){
   .hero-emblem-button,.hero-emblem-orbit,.hero-emblem-halo{animation:none!important}
 }
+
+
+/* Typewriter treatment used throughout every CSI app window */
+.typing-text{display:inline;position:relative}
+.typing-caret{
+  display:inline-block;width:1px;height:.9em;margin-left:4px;vertical-align:-.08em;
+  background:currentColor;box-shadow:0 0 9px currentColor;
+  animation:typing-caret-blink .78s steps(2,end) infinite;
+}
+.special-heading .typing-text,.module-copy h2 .typing-text,.contact-panel h2 .typing-text{white-space:normal}
+.special-intro .typing-text,.module-copy p .typing-text,.contact-panel p .typing-text{line-height:inherit}
+.info-card h3 .typing-text,.info-card p .typing-text{display:inline}
+@keyframes typing-caret-blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+/* Keep the CSI emblem as the visual anchor at the exact centre of the desktop */
+.hero-stage{
+  left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;
+}
+.hero-center-lockup{display:flex;flex-direction:column;align-items:center}
+.hero-emblem-button{
+  position:relative;width:clamp(150px,17vw,218px);height:clamp(150px,17vw,218px);
+  display:grid;place-items:center;border-radius:50%;isolation:isolate;
+  background:radial-gradient(circle,rgba(132,166,255,.12),rgba(96,126,205,.035) 54%,transparent 72%);
+  box-shadow:0 0 85px rgba(114,151,255,.13),inset 0 0 34px rgba(190,210,255,.055);
+  transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .5s ease;
+}
+.hero-emblem-button:hover{transform:scale(1.045);filter:drop-shadow(0 0 24px rgba(155,190,255,.32))}
+.hero-emblem-image{
+  position:relative;z-index:3;width:57%;height:57%;object-fit:contain;
+  opacity:.96;filter:drop-shadow(0 0 18px rgba(190,210,255,.25));
+}
+.hero-emblem-halo{
+  position:absolute;inset:12%;border:1px solid rgba(199,219,255,.26);border-radius:50%;
+  box-shadow:0 0 36px rgba(141,176,255,.13),inset 0 0 25px rgba(141,176,255,.08);
+  animation:emblem-breathe 4.5s ease-in-out infinite;
+}
+.hero-emblem-orbit{position:absolute;inset:-7%;border:1px solid rgba(180,207,255,.16);border-radius:50%;pointer-events:none}
+.hero-emblem-orbit.orbit-a{transform:rotateX(68deg) rotateZ(-22deg);animation:emblem-orbit-spin 18s linear infinite}
+.hero-emblem-orbit.orbit-b{inset:-14%;border-style:dashed;border-color:rgba(190,165,255,.13);animation:emblem-orbit-spin 32s linear infinite reverse}
+@keyframes emblem-breathe{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.045);opacity:1}}
+@keyframes emblem-orbit-spin{to{transform:rotate(360deg)}}
+/* Ambient code layer remains behind the centre logo and windows */
+.hero-code-field{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.code-float{opacity:.62;filter:drop-shadow(0 0 12px rgba(113,177,255,.24));animation:code-drift var(--dur,14s) ease-in-out infinite alternate}
+.hero-stage{z-index:5}
+.cursor-ring{
+  width:38px;height:38px;margin:-19px 0 0 -19px;
+  border:1px solid rgba(255,255,255,.96);
+  background:rgba(255,255,255,.015);
+  box-shadow:0 0 16px rgba(255,255,255,.16),inset 0 0 8px rgba(255,255,255,.06);
+  mix-blend-mode:normal;
+}
+.cursor-core{width:4px;height:4px;margin:-2px 0 0 -2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.9)}
+.cursor-ring.is-hovering{
+  width:58px;height:58px;margin:-29px 0 0 -29px;
+  background:rgba(255,255,255,.07);border-color:#fff;
+  box-shadow:0 0 24px rgba(255,255,255,.2),inset 0 0 12px rgba(255,255,255,.08);
+}
+@media(hover:none){.cursor-ring,.cursor-core{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .typing-caret,.hero-emblem-halo,.hero-emblem-orbit,.code-float{animation:none!important}
+}
