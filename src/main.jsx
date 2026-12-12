@@ -241,7 +241,56 @@ function ResourceHub() {
   return <div className="module-content resource-content"><div className="module-eyebrow">LEARNING & TOOLS / RESOURCE DIRECTORY</div><h2 className="special-heading">Chapter <em>Resource Hub.</em></h2><p className="special-intro">Curated roadmaps, workshop preparation and useful learning material — searchable by topic.</p><div className="resource-search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search resources, domains, topics…"/></div><div className="resource-filters">{cats.map(c=><button key={c} className={category===c?"active":""} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="resource-grid">{shown.map(r=><article className="resource-card" key={r.title}><small>{r.cat.toUpperCase()}</small><h3>{r.title}</h3><p>{r.desc}</p><div><a href={r.url} target={r.url.startsWith("http")?"_blank":undefined} rel={r.url.startsWith("http")?"noreferrer":undefined}>{r.url==="#nova"?"ASK NOVA":"OPEN RESOURCE"} <ArrowUpRight size={12}/></a><button className={saved.includes(r.title)?"saved":""} onClick={()=>setSaved(old=>old.includes(r.title)?old.filter(x=>x!==r.title):[...old,r.title])}><Bookmark size={12}/>{saved.includes(r.title)?"SAVED":"SAVE"}</button></div></article>)}</div><p className="resource-count">{shown.length} resources · {saved.length} saved in this session</p></div>;
 }
 
+function JoinPortal() {
+  const [mode,setMode]=useState("signup");
+  const [showPassword,setShowPassword]=useState(false);
+  const [notice,setNotice]=useState("");
+  const [form,setForm]=useState({name:"",email:"",registration:"",school:"",year:"",interest:"",password:"",confirm:""});
+  const update=e=>setForm(old=>({...old,[e.target.name]:e.target.value}));
+  const submit=e=>{
+    e.preventDefault();
+    if(mode==="signup" && form.password!==form.confirm){setNotice("Your passwords do not match. Please check and try again.");return;}
+    setNotice("The membership portal design is ready, but account creation and login are not connected to a CSI authentication service yet. No information has been sent or stored.");
+  };
+  return <div className="join-portal">
+    <section className="join-hero">
+      <span className="join-kicker"><span/> CSI VIT CHENNAI / MEMBERSHIP</span>
+      <h2>Find your people.<br/><em>Build what’s next.</em></h2>
+      <p>Join a community of curious minds. Learn, collaborate, create and make your mark with CSI VIT Chennai.</p>
+      <div className="join-perks"><span><Code2 size={14}/> BUILD PROJECTS</span><span><Users size={14}/> MEET YOUR COMMUNITY</span><span><Rocket size={14}/> GROW TOGETHER</span></div>
+      <div className="join-visual"><div className="join-orbit orbit-one"/><div className="join-orbit orbit-two"/><div className="join-emblem"><img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai"/></div><span className="join-visual-label">LEARN / BUILD / CONNECT</span></div>
+    </section>
+    <section className="join-auth">
+      <div className="join-auth-head"><span className="module-eyebrow">MEMBER ACCESS / 07</span><h3>{mode==="signup"?"Become a member.":"Welcome back."}</h3><p>{mode==="signup"?"Create your CSI VITC member profile to get started.":"Sign in to access your member space."}</p></div>
+      <div className="join-auth-tabs" role="tablist" aria-label="Membership access">
+        <button type="button" role="tab" aria-selected={mode==="signup"} className={mode==="signup"?"active":""} onClick={()=>{setMode("signup");setNotice("");}}>Create account</button>
+        <button type="button" role="tab" aria-selected={mode==="login"} className={mode==="login"?"active":""} onClick={()=>{setMode("login");setNotice("");}}>Log in</button>
+      </div>
+      <form className="join-form" onSubmit={submit}>
+        {mode==="signup" && <>
+          <label>FULL NAME<input name="name" value={form.name} onChange={update} placeholder="Your name" autoComplete="name" required/></label>
+          <label>VIT EMAIL ADDRESS<input name="email" type="email" value={form.email} onChange={update} placeholder="name@vitstudent.ac.in" autoComplete="email" required/></label>
+          <label>REGISTRATION NUMBER<input name="registration" value={form.registration} onChange={update} placeholder="Your VIT registration number" required/></label>
+          <div className="join-form-row">
+            <label>BRANCH / SCHOOL<input name="school" value={form.school} onChange={update} placeholder="e.g. CSE" required/></label>
+            <label>YEAR OF STUDY<select name="year" value={form.year} onChange={update} required><option value="">Select year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select></label>
+          </div>
+          <label>AREA OF INTEREST<select name="interest" value={form.interest} onChange={update} required><option value="">Choose an area</option><option>Web & App Development</option><option>AI & Machine Learning</option><option>Cybersecurity</option><option>Cloud & Networks</option><option>Design & Product</option><option>Events & Management</option><option>Open to exploring</option></select></label>
+        </>}
+        {mode==="login" && <label>EMAIL ADDRESS<input name="email" type="email" value={form.email} onChange={update} placeholder="name@vitstudent.ac.in" autoComplete="username" required/></label>}
+        <label>PASSWORD<div className="join-password"><input name="password" type={showPassword?"text":"password"} value={form.password} onChange={update} placeholder={mode==="signup"?"Create a password":"Enter your password"} autoComplete={mode==="signup"?"new-password":"current-password"} minLength="8" required/><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<X size={15}/>:<ExternalLink size={15}/>}</button></div></label>
+        {mode==="signup" && <label>CONFIRM PASSWORD<input name="confirm" type="password" value={form.confirm} onChange={update} placeholder="Re-enter your password" autoComplete="new-password" minLength="8" required/></label>}
+        {mode==="login" && <button className="join-forgot" type="button" onClick={()=>setNotice("Password reset will be available once CSI member authentication is connected.")}>Forgot password?</button>}
+        <button className="join-submit" type="submit">{mode==="signup"?"CREATE MEMBER PROFILE":"LOG IN"} <ArrowUpRight size={16}/></button>
+        {notice && <div className="join-notice" role="status">{notice}</div>}
+      </form>
+      <p className="join-terms">By continuing, you agree to use this portal for CSI VIT Chennai membership-related activities.</p>
+    </section>
+  </div>;
+}
+
 function WindowContent({ id, onOpen }) {
+  if (id === "join") return <JoinPortal/>;
   if (id === "journey") return <JourneyContent/>;
   if (id === "gallery") return <GalleryContent/>;
   if (id === "nova") return <NovaContent onOpen={onOpen}/>;
