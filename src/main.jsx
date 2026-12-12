@@ -593,8 +593,8 @@ function MacDock({ openWindows, onOpen, onLaunchpad }) {
 
 function CursorGlow() {
   const pointerX = useMotionValue(-500), pointerY = useMotionValue(-500);
-  const ringX = useSpring(pointerX, { stiffness: 180, damping: 24, mass: .22 });
-  const ringY = useSpring(pointerY, { stiffness: 180, damping: 24, mass: .22 });
+  const ringX = useSpring(pointerX, { stiffness: 900, damping: 42, mass: .08 });
+  const ringY = useSpring(pointerY, { stiffness: 900, damping: 42, mass: .08 });
   const [visible,setVisible] = useState(false);
   const [hovering,setHovering] = useState(false);
   useEffect(() => {
