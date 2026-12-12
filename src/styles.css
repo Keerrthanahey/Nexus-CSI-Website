@@ -502,3 +502,63 @@
   .mac-dock-item{flex-basis:39px;width:39px;height:39px}
   .mac-dock-divider{height:30px}
 }
+
+
+/* Pointer-reactive ambient light — glow only, never a custom cursor. */
+.desktop:before{
+  background:
+    radial-gradient(720px circle at var(--pointer-x,50%) var(--pointer-y,45%),rgba(164,205,255,.19),transparent 66%),
+    radial-gradient(300px circle at var(--pointer-x,50%) var(--pointer-y,45%),rgba(207,226,255,.075),transparent 72%);
+  transition:background .16s ease-out;
+}
+.cursor-aura,.cursor-core{display:none!important}
+.mac-desktop-brand{pointer-events:none;z-index:2}
+.mac-wallpaper-mark{
+  position:relative;pointer-events:auto;cursor:pointer;appearance:none;-webkit-appearance:none;
+  padding:0;color:inherit;overflow:visible;isolation:isolate;
+  transition:border-color .45s ease,background .45s ease,box-shadow .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.mac-wallpaper-mark:focus-visible{outline:2px solid rgba(220,235,255,.9);outline-offset:8px}
+.mac-wallpaper-mark:hover,.mac-wallpaper-mark:focus-visible{
+  animation-play-state:paused;transform:translateY(-5px) scale(1.055) rotateX(5deg) rotateY(-5deg);
+  border-color:rgba(213,229,255,.38);
+  background:radial-gradient(circle,rgba(177,207,255,.17),rgba(255,255,255,.035) 62%,transparent 72%);
+  box-shadow:0 0 38px rgba(159,195,255,.18),0 0 110px rgba(147,183,255,.13),inset 0 0 55px rgba(255,255,255,.055);
+}
+.mac-wallpaper-mark img{
+  position:relative;z-index:2;transition:opacity .45s ease,filter .45s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.mac-wallpaper-mark:hover img,.mac-wallpaper-mark:focus-visible img{
+  opacity:.82;filter:grayscale(.35) brightness(2.65) drop-shadow(0 0 16px rgba(190,220,255,.72)) drop-shadow(0 0 42px rgba(145,185,255,.42));
+  transform:scale(1.08) rotate(-3deg);
+}
+.logo-energy-ring{
+  position:absolute;inset:13%;z-index:1;border:1px solid rgba(204,224,255,.0);border-radius:50%;
+  box-shadow:0 0 0 0 rgba(179,210,255,0);opacity:0;pointer-events:none;
+  transition:opacity .4s ease,border-color .4s ease,box-shadow .4s ease;
+}
+.logo-energy-ring:before,.logo-energy-ring:after{
+  content:"";position:absolute;inset:-13%;border:1px solid rgba(190,218,255,.22);border-radius:50%;
+  transform:scale(.82);opacity:0;
+}
+.logo-energy-ring:after{inset:-25%;border-style:dashed;border-color:rgba(178,205,255,.16)}
+.mac-wallpaper-mark:hover .logo-energy-ring,.mac-wallpaper-mark:focus-visible .logo-energy-ring{opacity:1;border-color:rgba(207,226,255,.24);box-shadow:0 0 35px rgba(158,195,255,.22),inset 0 0 25px rgba(158,195,255,.12)}
+.mac-wallpaper-mark:hover .logo-energy-ring:before,.mac-wallpaper-mark:focus-visible .logo-energy-ring:before{animation:logo-pulse-ring 1.8s ease-out infinite}
+.mac-wallpaper-mark:hover .logo-energy-ring:after,.mac-wallpaper-mark:focus-visible .logo-energy-ring:after{animation:logo-pulse-ring 2.4s .35s ease-out infinite}
+.logo-interaction-hint{
+  position:absolute;left:50%;bottom:9%;z-index:3;display:flex;align-items:center;gap:5px;
+  padding:6px 9px;border:1px solid rgba(213,229,255,.2);border-radius:99px;
+  background:rgba(12,16,25,.78);backdrop-filter:blur(12px);
+  color:rgba(231,240,255,.88);font:8px var(--mono);letter-spacing:.14em;white-space:nowrap;
+  opacity:0;transform:translate(-50%,8px);transition:opacity .3s ease,transform .3s ease;
+}
+.mac-wallpaper-mark:hover .logo-interaction-hint,.mac-wallpaper-mark:focus-visible .logo-interaction-hint{opacity:1;transform:translate(-50%,0)}
+@keyframes logo-pulse-ring{0%{transform:scale(.82);opacity:.65}100%{transform:scale(1.18);opacity:0}}
+@media(hover:none){
+  .mac-wallpaper-mark{border-color:rgba(213,229,255,.18);box-shadow:0 0 45px rgba(159,195,255,.12)}
+  .logo-interaction-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .mac-wallpaper-mark,.mac-wallpaper-mark img,.logo-interaction-hint{transition:none!important}
+  .logo-energy-ring:before,.logo-energy-ring:after{animation:none!important}
+}
