@@ -1368,7 +1368,7 @@
   width:5px!important;height:5px!important;margin:-2.5px 0 0 -2.5px!important;
   border:0!important;border-radius:50%!important;background:#fff!important;
   box-shadow:0 0 9px rgba(255,255,255,.95),0 0 18px rgba(150,205,255,.6)!important;
-  transform:none!important;mix-blend-mode:normal!important;pointer-events:none!important;
+  mix-blend-mode:normal!important;pointer-events:none!important;
   transition:opacity .1s ease!important;
 }
 .cursor-core.is-visible{opacity:1!important;visibility:visible!important}
@@ -1425,3 +1425,9 @@
   color:#eaf4ff!important;background:rgba(5,14,26,.82)!important;
   border-color:rgba(102,229,255,.22)!important;
 }
+
+
+/* Cursor dot must follow Framer Motion transforms; keep both pointer layers visible. */
+.cursor-core.is-visible{opacity:1!important;visibility:visible!important;}
+.cursor-ring.is-visible{opacity:1!important;visibility:visible!important;}
+.cursor-core{transform-origin:center!important;}
