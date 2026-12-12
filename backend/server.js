@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.set("trust proxy", 1);
 const isProd = process.env.NODE_ENV === "production";
 const required = ["DATABASE_URL", "JWT_SECRET", "OTP_SECRET", "RESEND_API_KEY", "EMAIL_FROM"];
 for (const key of required) if (!process.env[key]) console.warn(`Missing environment variable: ${key}`);
@@ -42,6 +43,8 @@ app.use(express.json({ limit: "20kb" }));
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: "draft-7", legacyHeaders: false });
 const emailPattern = /^[^\s@]+@(?:vitstudent\.ac\.in|vit\.ac\.in)$/i;
 const normalizeEmail = value => String(value || "").trim().toLowerCase();
+const testRecipient = normalizeEmail(process.env.RESEND_TEST_EMAIL);
+const isAllowedEmail = email => emailPattern.test(email) || Boolean(testRecipient && email === testRecipient);
 const hashOtp = (email, code) => createHmac("sha256", process.env.OTP_SECRET).update(`${email}:${code}`).digest("hex");
 const sameHash = (a, b) => {
   const left = Buffer.from(String(a));
@@ -113,7 +116,7 @@ app.post("/api/auth/verify-otp", authLimiter, async (req, res, next) => {
   try {
     const email = normalizeEmail(req.body?.email);
     const code = String(req.body?.code || "").trim();
-    if (!emailPattern.test(email) || !/^\d{6}$/.test(code)) return res.status(400).json({ error: "Enter the valid 6-digit code sent to your VIT email." });
+    if (!isAllowedEmail(email) || !/^\d{6}$/.test(code)) return res.status(400).json({ error: "Enter the valid 6-digit code sent to your VIT email." });
 
     await client.query("BEGIN");
     const found = await client.query(
