@@ -432,7 +432,6 @@ function App() {
   const [clock, setClock] = useState("");
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const [pointer, setPointer] = useState({ x: -500, y: -500 });
 
   useEffect(() => {
     const update = () => setClock(new Intl.DateTimeFormat([], {hour:"2-digit",minute:"2-digit"}).format(new Date()));
@@ -440,7 +439,6 @@ function App() {
   }, []);
   useEffect(() => {
     const move = e => {
-      setPointer({x:e.clientX,y:e.clientY});
       document.documentElement.style.setProperty("--pointer-x", e.clientX + "px");
       document.documentElement.style.setProperty("--pointer-y", e.clientY + "px");
     };
@@ -474,8 +472,6 @@ function App() {
   const visibleApps = useMemo(()=>apps.filter(a=>a.name.toLowerCase().includes(search.toLowerCase())),[search]);
 
   return <main className="desktop">
-    <div className="cursor-aura" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
-    <div className="cursor-core" style={{left:pointer.x,top:pointer.y}} aria-hidden="true"/>
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
     
 
@@ -501,8 +497,12 @@ function App() {
       {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files","journey","gallery","nova"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}</span><span>{app.name}</span></button>;})}
     </div>
 
-    <div className="mac-desktop-brand" aria-hidden="true">
-      <div className="mac-wallpaper-mark"><img src="./csi-vitc-logo.svg" alt=""/></div>
+    <div className="mac-desktop-brand">
+      <button className="mac-wallpaper-mark" type="button" aria-label="Open About CSI VIT Chennai" title="Explore CSI VIT Chennai" onClick={()=>openApp("about")}>
+        <span className="logo-energy-ring" aria-hidden="true"/>
+        <img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai"/>
+        <span className="logo-interaction-hint" aria-hidden="true">EXPLORE CSI <ArrowUpRight size={11}/></span>
+      </button>
       <span>COMPUTER SOCIETY OF INDIA</span>
       <small>VIT CHENNAI</small>
     </div>
