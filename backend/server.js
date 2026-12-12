@@ -86,7 +86,7 @@ app.get("/health", async (_req, res) => {
 app.post("/api/auth/request-otp", authLimiter, async (req, res, next) => {
   try {
     const email = normalizeEmail(req.body?.email);
-    if (!emailPattern.test(email)) return res.status(400).json({ error: "Use your official @vitstudent.ac.in or @vit.ac.in email address." });
+    if (!isAllowedEmail(email)) return res.status(400).json({ error: "Use your official VIT email address." });
     if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return res.status(503).json({ error: "Email verification is not configured yet. Please contact the CSI team." });
 
     const recent = await pool.query(
