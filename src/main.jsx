@@ -242,12 +242,113 @@ function ResourceHub() {
 }
 
 function JoinPortal() {
-  return <div className="join-live-portal">
+  const API = import.meta.env.VITE_API_URL || "https://csi-membership-api.onrender.com";
+  const [step, setStep] = useState("access");
+  const [mode, setMode] = useState("signup");
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [token, setToken] = useState(() => sessionStorage.getItem("csi_member_token") || "");
+  const [profile, setProfile] = useState(null);
+  const [form, setForm] = useState({ full_name: "", registration_number: "", branch: "", study_year: "", interests: [] });
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState(false);
+  const interests = ["AI & Data", "Web Development", "Cybersecurity", "Cloud & Networks", "Design", "Open Source"];
+
+  const request = async (path, options = {}) => {
+    const response = await fetch(API + path, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(options.headers || {}) }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    return data;
+  };
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    request("/api/profile").then(data => {
+      if (!active) return;
+      if (data.profile) { setProfile(data.profile); setStep("member"); }
+      else setStep("profile");
+    }).catch(() => {
+      sessionStorage.removeItem("csi_member_token");
+      if (active) { setToken(""); setStep("access"); }
+    });
+    return () => { active = false; };
+  }, []);
+
+  const flash = (text, isError = false) => { setMessage(text); setError(isError); };
+  const submitEmail = async event => {
+    event.preventDefault(); setBusy(true); setMessage("");
+    try {
+      const data = await request("/api/auth/request-otp", { method: "POST", body: JSON.stringify({ email }) });
+      setStep("code"); flash(data.message || "Verification code sent. Check your VIT inbox.");
+    } catch (err) { flash(err.message, true); }
+    finally { setBusy(false); }
+  };
+  const verifyEmail = async event => {
+    event.preventDefault(); setBusy(true); setMessage("");
+    try {
+      const data = await request("/api/auth/verify-otp", { method: "POST", body: JSON.stringify({ email, code }) });
+      sessionStorage.setItem("csi_member_token", data.token);
+      setToken(data.token);
+      if (data.profile) { setProfile(data.profile); setStep("member"); }
+      else setStep("profile");
+      flash(data.profile ? "Welcome back. Your member account is ready." : "Email verified. Complete your member profile.");
+    } catch (err) { flash(err.message, true); }
+    finally { setBusy(false); }
+  };
+  const saveProfile = async event => {
+    event.preventDefault(); setBusy(true); setMessage("");
+    try {
+      const data = await request("/api/profile", { method: "POST", body: JSON.stringify(form) });
+      setProfile(data.profile); setStep("member"); flash("Your CSI member profile has been saved.");
+    } catch (err) { flash(err.message, true); }
+    finally { setBusy(false); }
+  };
+  const signOut = () => {
+    sessionStorage.removeItem("csi_member_token"); setToken(""); setProfile(null); setCode(""); setStep("access"); flash("You have been signed out.");
+  };
+  const editProfile = () => {
+    setForm({ full_name: profile?.full_name || "", registration_number: profile?.registration_number || "", branch: profile?.branch || "", study_year: profile?.study_year || "", interests: profile?.interests || [] });
+    setStep("profile");
+  };
+  const update = (key, value) => setForm(current => ({ ...current, [key]: value }));
+
+  return <div className="join-portal join-live-portal">
     <div className="join-live-toolbar">
-      <div><span className="module-eyebrow">CSI VIT CHENNAI / MEMBER ACCESS</span><p>Verified sign-up, returning member login and saved member profiles.</p></div>
-      <a href="https://csi-vit-chennai.hatchable.site" target="_blank" rel="noreferrer">OPEN PORTAL <ArrowUpRight size={14}/></a>
+      <div><span className="module-eyebrow">CSI VIT CHENNAI / MEMBER ACCESS</span><p>Verified student registration, returning member login and saved profiles.</p></div>
+      <span className="join-api-status"><i/> RENDER MEMBERSHIP API</span>
     </div>
-    <iframe title="CSI VIT Chennai membership portal" src="https://csi-vit-chennai.hatchable.site" loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/>
+    <div className="join-portal-body">
+      <section className="join-hero">
+        <div className="module-eyebrow">LEARN / BUILD / CONNECT</div>
+        <h2>Find your people.<br/><em>Build what’s next.</em></h2>
+        <p>Join the CSI VIT Chennai community. Create your member profile, explore technical interests and take part in a campus community built around learning and collaboration.</p>
+        <div className="join-perks"><span><Code2 size={13}/> BUILD PROJECTS</span><span><Users size={13}/> MEET YOUR COMMUNITY</span><span><Rocket size={13}/> GROW TOGETHER</span></div>
+        <div className="join-visual"><div className="join-orbit"/><div className="join-orbit orbit-two"/><div className="join-emblem"><img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai"/></div><span className="join-visual-label">CSI VIT CHENNAI</span></div>
+      </section>
+      <section className="join-auth">
+        <div className="join-auth-head"><span className="module-eyebrow">MEMBER PORTAL / SECURE ACCESS</span><h3>{step === "member" ? "Welcome to CSI." : step === "profile" ? "Complete your profile." : step === "code" ? "Verify your email." : "Join the community."}</h3><p>{step === "member" ? "Your verified account and student profile are saved." : step === "profile" ? "Your VIT email is verified. Add your student details to finish joining." : step === "code" ? `Enter the six-digit code sent to ${email}.` : "Use your official VIT email to create an account or sign in to your existing member profile."}</p></div>
+        {step === "access" && <>
+          <div className="join-auth-tabs"><button className={mode === "signup" ? "active" : ""} onClick={() => setMode("signup")} type="button">Create account</button><button className={mode === "login" ? "active" : ""} onClick={() => setMode("login")} type="button">Member login</button></div>
+          <form className="join-form" onSubmit={submitEmail}><label>VIT EMAIL ADDRESS<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="yourname@vitstudent.ac.in" autoComplete="email"/></label><button className="join-submit" disabled={busy}>{busy ? "SENDING CODE…" : mode === "signup" ? "CONTINUE TO SIGN UP ↗" : "CONTINUE TO LOGIN ↗"}</button></form>
+        </>}
+        {step === "code" && <form className="join-form" onSubmit={verifyEmail}><label>6-DIGIT VERIFICATION CODE<input inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000" autoComplete="one-time-code"/></label><button className="join-submit" disabled={busy}>{busy ? "VERIFYING…" : "VERIFY & CONTINUE ↗"}</button><button className="join-forgot" type="button" onClick={()=>{setStep("access");setCode("");}}>Use a different email</button></form>}
+        {step === "profile" && <form className="join-form" onSubmit={saveProfile}>
+          <label>FULL NAME<input required maxLength={100} value={form.full_name} onChange={e=>update("full_name",e.target.value)} placeholder="Your name"/></label>
+          <label>REGISTRATION NUMBER<input required maxLength={30} value={form.registration_number} onChange={e=>update("registration_number",e.target.value)} placeholder="Your VIT registration number"/></label>
+          <div className="join-form-row"><label>SCHOOL / BRANCH<input required value={form.branch} onChange={e=>update("branch",e.target.value)} placeholder="e.g. SENSE / CSE"/></label><label>YEAR OF STUDY<select required value={form.study_year} onChange={e=>update("study_year",e.target.value)}><option value="">Select year</option>{["1st Year","2nd Year","3rd Year","4th Year"].map(x=><option key={x}>{x}</option>)}</select></label></div>
+          <label>AREAS OF INTEREST</label><div className="join-interests">{interests.map(item=><button key={item} type="button" className={form.interests.includes(item)?"interest on":"interest"} onClick={()=>update("interests",form.interests.includes(item)?form.interests.filter(x=>x!==item):[...form.interests,item])}>{item}</button>)}</div>
+          <button className="join-submit" disabled={busy}>{busy ? "SAVING PROFILE…" : "CREATE MEMBER PROFILE ↗"}</button>
+        </form>}
+        {step === "member" && <div className="join-member-card"><div className="join-member-check">✓</div><strong>{profile?.full_name}</strong><span>{profile?.email}</span><p>{profile?.registration_number} · {profile?.branch} · {profile?.study_year}</p><div className="join-member-interests">{(profile?.interests || []).map(x=><small key={x}>{x}</small>)}</div><button className="join-submit" onClick={editProfile}>EDIT MEMBER PROFILE</button><button className="join-forgot" onClick={signOut}>Sign out</button></div>}
+        {message && <div className={error ? "join-notice error" : "join-notice"} role="status">{message}</div>}
+        <p className="join-terms">Email verification is required. Your profile is stored securely and linked to your verified VIT email. Never share your verification code.</p>
+      </section>
+    </div>
   </div>;
 }
 
