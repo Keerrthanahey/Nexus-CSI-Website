@@ -606,3 +606,33 @@
 @media(prefers-reduced-motion:reduce){
   .mac-dock .mac-dock-item,.dock-icon-wrap .mac-dock-tooltip{transition:none!important}
 }
+
+
+/* Launchpad follows the reference's spacious five-column app grid. */
+.launchpad-overlay{
+  inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  padding:28px;background:rgba(0,0,0,.62);
+  backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+}
+.launchpad{
+  width:min(900px,calc(100vw - 36px));max-width:900px;
+  padding:32px 36px;border:1px solid rgba(255,255,255,.13);
+  border-radius:24px;background:rgba(25,26,31,.54);
+  backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+  box-shadow:0 28px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.08);
+}
+.launch-grid{grid-template-columns:repeat(5,minmax(90px,1fr));gap:34px 24px}
+.launch-item{gap:12px;padding:10px}
+.launch-item .app-icon{width:76px;height:76px;border-radius:20px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,.38)}
+.launch-item .app-icon img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.launch-item strong{font-size:13px;color:#f4f4f5;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.75)}
+.launch-item small{font:8px var(--mono);color:rgba(220,225,235,.48)}
+.launchpad-head{margin-bottom:28px}
+.launchpad-head h2{font-size:30px}
+@media(max-width:760px){
+  .launchpad-overlay{padding:12px}
+  .launchpad{padding:20px 14px;width:calc(100vw - 24px);max-height:calc(100dvh - 80px);overflow:auto}
+  .launch-grid{grid-template-columns:repeat(3,minmax(70px,1fr));gap:18px 8px}
+  .launch-item .app-icon{width:58px;height:58px;border-radius:16px}
+  .launch-item strong{font-size:10px}
+}
