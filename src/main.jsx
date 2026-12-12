@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   Terminal, Folder, CalendarDays, Code2, Users, Layers3, Mail, Search,
   Wifi, Battery, Command, X, Minus, Maximize2, ArrowUpRight, Github,
@@ -424,6 +424,39 @@ function Launchpad({ open, onClose, onOpen }) {
   </motion.div>}</AnimatePresence>;
 }
 
+function DockIcon({ app, mouseX, onOpen, isOpen }) {
+  const ref = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const distance = useTransform(mouseX, value => {
+    const bounds = ref.current?.getBoundingClientRect() ?? { left: 0, width: 0 };
+    return value - bounds.left - bounds.width / 2;
+  });
+  const widthSync = useTransform(distance, [-150, 0, 150], [50, 80, 50]);
+  const width = useSpring(widthSync, { mass: 0.1, stiffness: 200, damping: 15 });
+  const Icon = app.icon;
+  return <div className="dock-icon-wrap" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+    <motion.button ref={ref} type="button" className={"mac-dock-item " + (isOpen ? "running" : "")}
+      style={{ width, height: width, flex: "0 0 auto" }} onClick={onOpen}
+      whileTap={{ scale: 0.9 }} aria-label={"Open " + app.name}>
+      {iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}
+    </motion.button>
+    <span className={"mac-dock-tooltip " + (hovered ? "visible" : "")}>{app.id === "terminal" ? "CSI Terminal" : app.name}</span>
+  </div>;
+}
+
+function MacDock({ openWindows, onOpen, onLaunchpad }) {
+  const mouseX = useMotionValue(Infinity);
+  const dockApps = apps.filter(app => ["about", "domains", "events", "projects", "terminal"].includes(app.id));
+  return <nav className="mac-dock" aria-label="macOS application dock"
+    onMouseMove={event => mouseX.set(event.clientX)} onMouseLeave={() => mouseX.set(Infinity)}>
+    {dockApps.map(app => <DockIcon key={app.id} app={app} mouseX={mouseX}
+      isOpen={openWindows.includes(app.id)} onOpen={() => onOpen(app.id)}/>)}
+    <span className="mac-dock-divider"/>
+    <DockIcon app={{id:"launchpad",name:"Launchpad",icon:Grid3X3}} mouseX={mouseX}
+      isOpen={false} onOpen={onLaunchpad}/>
+  </nav>;
+}
+
 function App() {
   const [openWindows, setOpenWindows] = useState([]);
   const [active, setActive] = useState("");
@@ -514,11 +547,7 @@ function App() {
     <Launchpad open={launchOpen} onClose={()=>setLaunchOpen(false)} onOpen={openApp}/>
 
 
-    <nav className="mac-dock" aria-label="macOS application dock">
-      {apps.filter(app=>["about","domains","events","projects","terminal"].includes(app.id)).map(app=>{const Icon=app.icon;const isOpen=openWindows.includes(app.id);return <button key={app.id} className={"mac-dock-item "+(isOpen?"running":"")} onClick={()=>openApp(app.id)} title={app.name}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}<span className="mac-dock-tooltip">{app.name}</span></button>;})}
-      <span className="mac-dock-divider"/>
-      <button className="mac-dock-item launchpad-item" onClick={()=>setLaunchOpen(v=>!v)} title="Launchpad">{iconSources.launchpad ? <img src={iconSources.launchpad} alt="" draggable="false"/> : <Grid3X3 size={25}/>}<span className="mac-dock-tooltip">Launchpad</span></button>
-    </nav>
+    <MacDock openWindows={openWindows.filter(id=>!minimized.includes(id))} onOpen={openApp} onLaunchpad={()=>setLaunchOpen(v=>!v)}/>
     
   </main>;
 }
