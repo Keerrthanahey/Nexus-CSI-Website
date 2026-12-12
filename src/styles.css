@@ -1508,3 +1508,8 @@
   .mac-calendar-popover{right:7px;width:min(320px,calc(100vw - 14px))}
   .mac-clock{font-size:9px!important;padding:5px 4px!important}
 }
+
+
+/* Keep the calendar anchored to the far-right edge beneath the macOS menu bar. */
+.mac-calendar-popover{position:fixed!important;top:48px!important;right:12px!important;left:auto!important;z-index:100050!important;width:320px!important;}
+@media(max-width:520px){.mac-calendar-popover{right:8px!important;width:min(320px,calc(100vw - 16px))!important;}}
