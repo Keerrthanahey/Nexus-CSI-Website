@@ -173,7 +173,7 @@ function CommunityPanel({ onOpen }) {
     </div>
     <div className="hub-feature">
       <span className="hub-index">0{tabs.findIndex(tab => tab.id === activeTab) + 1} / 03</span>
-      <h2>{current.title}</h2><p>{current.text}</p>
+      <h2><TypewriterText text={current.title} speed={30}/></h2><p><TypewriterText text={current.text} speed={11} delay={450}/></p>
       <div className="hub-links">{current.links.map(item => { const Icon = item.icon; return <button key={item.id} onClick={() => onOpen(item.id)}><Icon size={16}/><span>{item.label}</span><ArrowUpRight size={13}/></button>; })}</div>
     </div>
     <div className="hub-footer"><span>LEARN / BUILD / CONNECT</span><a href="https://www.instagram.com/csi.vitc/" target="_blank" rel="noreferrer"><Instagram size={14}/> @CSI.VITC</a></div>
@@ -221,7 +221,7 @@ function JourneyContent() {
     {year:"VIT CHENNAI",title:"Student chapter",text:"The CSI VIT Chennai student chapter brings students together through technical learning, events, projects and peer collaboration."},
     {year:"2026",title:"CSI ORIGIN ’26",text:"The chapter’s flagship national 24-hour hackathon was held on 28–29 August 2026 as part of TechnoVIT."}
   ];
-  return <div className="module-content journey-content"><div className="module-eyebrow">CHAPTER HISTORY / MILESTONES</div><h2 className="special-heading"><TypewriterText text="A timeline of" highlight="learning together." speed={30}/></h2><p className="special-intro"><TypewriterText text="A growing record of the community, its programmes and the moments that bring CSI VIT Chennai together." speed={11} delay={650}/></p><div className="journey-list">{milestones.map((m,i)=><article className="journey-item" key={m.year}><span className="journey-dot">{String(i+1).padStart(2,"0")}</span><div><span className="journey-year">{m.year}</span><h3>{m.title}</h3><p>{m.text}</p></div></article>)}</div><p className="content-note">More chapter milestones can be added as dates and event records are confirmed.</p></div>;
+  return <div className="module-content journey-content"><div className="module-eyebrow">CHAPTER HISTORY / MILESTONES</div><h2 className="special-heading"><TypewriterText text="A timeline of" highlight="learning together." speed={30}/></h2><p className="special-intro"><TypewriterText text="A growing record of the community, its programmes and the moments that bring CSI VIT Chennai together." speed={11} delay={650}/></p><div className="journey-list">{milestones.map((m,i)=><article className="journey-item" key={m.year}><span className="journey-dot">{String(i+1).padStart(2,"0")}</span><div><span className="journey-year">{m.year}</span><h3><TypewriterText text={m.title} speed={28} delay={250 + i * 120}/></h3><p><TypewriterText text={m.text} speed={10} delay={430 + i * 120}/></p></div></article>)}</div><p className="content-note">More chapter milestones can be added as dates and event records are confirmed.</p></div>;
 }
 
 function GalleryContent() {
@@ -236,7 +236,7 @@ function GalleryContent() {
     {type:"Technical",title:"Projects & demos",desc:"Student ideas, experiments and technical showcases.",mark:"06",tone:"gallery-green"}
   ];
   const shown=filter==="All"?items:items.filter(x=>x.type===filter);
-  return <div className="module-content gallery-content"><div className="module-eyebrow">CSI VITC / MOMENTS ARCHIVE</div><h2 className="special-heading"><TypewriterText text="Chapter" highlight="Gallery." speed={34}/></h2><p className="special-intro"><TypewriterText text="Workshops, hackathons, team moments and technical milestones from CSI VIT Chennai." speed={12} delay={620}/></p><div className="gallery-filters">{categories.map(c=><button key={c} className={filter===c?"active":""} onClick={()=>setFilter(c)}>{c}</button>)}</div><div className="gallery-grid">{shown.map(item=><article className="gallery-card" key={item.mark}><div className={"gallery-art "+item.tone}><span>CSI / VITC</span><strong>{item.mark}</strong><i/></div><div className="gallery-card-copy"><small>{item.type.toUpperCase()}</small><h3>{item.title}</h3><p>{item.desc}</p></div></article>)}</div><p className="content-note">These are gallery categories and visual placeholders. Replace them with approved CSI VIT Chennai event photographs when available.</p></div>;
+  return <div className="module-content gallery-content"><div className="module-eyebrow">CSI VITC / MOMENTS ARCHIVE</div><h2 className="special-heading"><TypewriterText text="Chapter" highlight="Gallery." speed={34}/></h2><p className="special-intro"><TypewriterText text="Workshops, hackathons, team moments and technical milestones from CSI VIT Chennai." speed={12} delay={620}/></p><div className="gallery-filters">{categories.map(c=><button key={c} className={filter===c?"active":""} onClick={()=>setFilter(c)}>{c}</button>)}</div><div className="gallery-grid">{shown.map(item=><article className="gallery-card" key={item.mark}><div className={"gallery-art "+item.tone}><span>CSI / VITC</span><strong>{item.mark}</strong><i/></div><div className="gallery-card-copy"><small>{item.type.toUpperCase()}</small><h3><TypewriterText text={item.title} speed={28} delay={250}/></h3><p><TypewriterText text={item.desc} speed={11} delay={430}/></p></div></article>)}</div><p className="content-note">These are gallery categories and visual placeholders. Replace them with approved CSI VIT Chennai event photographs when available.</p></div>;
 }
 
 function NovaContent({onOpen}) {
@@ -714,10 +714,8 @@ function App() {
           <button className="hero-primary" onClick={()=>openApp("events")}>EXPLORE EVENTS <ArrowUpRight size={14}/></button>
           <button className="hero-secondary" onClick={()=>openApp("join")}>JOIN THE TEAM <ArrowUpRight size={14}/></button>
         </div>
-        <span className="hero-scroll-cue">SCROLL TO EXPLORE <i/></span>
       </div>
     </section>
-    <div className="hero-marquee" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><span key={i}>INNOVATE <b>✳</b> INSPIRE <b>✳</b> DEVELOP <b>✳</b> EMPOWER <b>✳</b></span>)}</div></div>
 
     <AnimatePresence>{openWindows.filter(id=>!minimized.includes(id)).map(id=><AppWindow key={id} id={id} title={apps.find(a=>a.id===id)?.name || id} active={active===id} onClose={()=>closeApp(id)} onMinimize={()=>minimizeApp(id)} onFocus={()=>setActive(id)} onOpen={openApp}/>)}</AnimatePresence>
 
