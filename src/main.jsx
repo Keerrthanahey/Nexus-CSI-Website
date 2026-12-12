@@ -569,6 +569,31 @@ function MacDock({ openWindows, onOpen, onLaunchpad }) {
   </nav>;
 }
 
+function CursorGlow() {
+  const pointerX = useMotionValue(-500);
+  const pointerY = useMotionValue(-500);
+  const x = useSpring(pointerX, { stiffness: 115, damping: 22, mass: 0.35 });
+  const y = useSpring(pointerY, { stiffness: 115, damping: 22, mass: 0.35 });
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const move = event => {
+      pointerX.set(event.clientX);
+      pointerY.set(event.clientY);
+      setVisible(true);
+    };
+    const leave = () => setVisible(false);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("mouseleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("mouseleave", leave);
+    };
+  }, [pointerX, pointerY]);
+
+  return <motion.div aria-hidden="true" className={"cursor-aura" + (visible ? " is-visible" : "")} style={{ x, y }} />;
+}
+
 function App() {
   const [openWindows, setOpenWindows] = useState([]);
   const [active, setActive] = useState("");
@@ -618,6 +643,8 @@ function App() {
 
   return <main className="desktop">
     <div className="wallpaper-grid"/><div className="wallpaper-glow glow-cyan"/><div className="wallpaper-glow glow-purple"/>
+    <div className="liquid-orb orb-one" aria-hidden="true"/><div className="liquid-orb orb-two" aria-hidden="true"/>
+    <CursorGlow/>
     
 
     <header className="mac-menubar">
