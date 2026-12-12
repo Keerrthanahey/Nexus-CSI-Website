@@ -103,7 +103,7 @@ const modules = {
   departments: {
     eyebrow: "COLLECTIVE / 05 — GET INVOLVED",
     title: "Different strengths. One shared mission.",
-    description: "A student chapter runs on people who bring different skills to the table. These are the key ways to contribute to CSI activities and create meaningful experiences for the community.",
+    description: "Explore the four departments listed on the CSI-site reference—Management, Technical, Design, and Social & Content—along with their published lead names. Confirm the current committee roster before using these as live office-bearer details.",
     metric: "TEAM",
     metricLabel: "MAKE IT HAPPEN",
     cards: [
@@ -117,7 +117,7 @@ const modules = {
   team: {
     eyebrow: "PEOPLE / 06 — THE COMMUNITY",
     title: "The people are the real interface.",
-    description: "CSI VIT Chennai is powered by students, faculty support, mentors, speakers, collaborators and everyone who contributes time and ideas. This section is ready for the verified current office-bearer and organising committee roster.",
+    description: "Meet the people and leadership roles surfaced in the CSI-site reference. The published reference currently highlights Tech Lead Yeswanth Ram; add or update the full office-bearer roster when the chapter confirms it.",
     metric: "CSI",
     metricLabel: "VIT CHENNAI",
     cards: [
