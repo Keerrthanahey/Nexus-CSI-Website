@@ -47,10 +47,12 @@ const modules = {
     metricLabel: "CSI ESTABLISHED",
     cards: [
       { icon: Globe2, title: "A national community", text: "CSI was registered on 6 March 1965. It works to advance the theory and practice of computer science, engineering and information technology in India." },
-      { icon: Lightbulb, title: "Learn by doing", text: "Technical talks, workshops, conferences, competitions and projects help students turn curiosity into practical skills." },
-      { icon: Network, title: "Connect disciplines", text: "A community that brings students, professionals, researchers and industry together to exchange knowledge and ideas." },
+      { icon: Lightbulb, title: "Craft over credentials", text: "What you build matters. The chapter encourages practical learning, experimentation and creating work you can demonstrate." },
+      { icon: Network, title: "Open by default", text: "Knowledge shared is knowledge multiplied. Learn with peers, exchange ideas and contribute to a collaborative community." },
+      { icon: Rocket, title: "Ship early, learn fast", text: "Make progress through prototypes, projects, hackathons and open-source contributions instead of waiting for perfection." },
       { icon: Layers3, title: "Five national divisions", text: "CSI’s technical structure spans Systems, Software, Applications, Communications, and Education & Research." },
-      { icon: GraduationCap, title: "Student development", text: "Student branches create opportunities for technical talks, seminars, conferences, training programmes, programming contests and practical learning." }
+      { icon: GraduationCap, title: "Student development", text: "Student branches create opportunities for technical talks, seminars, conferences, training programmes, programming contests and practical learning." },
+      { icon: Users, title: "Community snapshot", text: "The CSI-site reference presents a chapter snapshot of 150+ members, 40+ events, 25+ projects and 6 years strong. Confirm the latest figures before treating them as current." }
     ],
     tags: ["Computer Science", "Technology", "Research", "Community"]
   },
@@ -91,6 +93,7 @@ const modules = {
     metricLabel: "ORIGIN HACKATHON",
     cards: [
       { icon: Trophy, title: "CSI ORIGIN ’26", text: "CSI VIT Chennai's flagship national 24-hour hackathon, held on 28–29 August 2026 as part of TechnoVIT. The 2026 edition reported 3,500+ registrations, 97 teams attending on-site, 15 finalist teams and two winning teams.", link: "https://origin.csivitc.online/", linkLabel: "Explore ORIGIN" },
+      { icon: Sparkles, title: "CSI Genesis ’26", text: "A chapter event featured on the CSI-site reference. Visit the event experience for its details and updates.", link: "https://genesis.csivitc.com", linkLabel: "Explore Genesis" },
       { icon: Lightbulb, title: "Workshops & masterclasses", text: "Hands-on sessions designed to make complex tools and technologies easier to explore through guided practice." },
       { icon: Users, title: "Talks & community events", text: "Meet practitioners, hear different perspectives, exchange ideas and grow your network." },
       { icon: Code2, title: "Challenges & hackathons", text: "Team up, solve real-world problems, prototype quickly and take your ideas from concept to demo." }
@@ -104,10 +107,10 @@ const modules = {
     metric: "TEAM",
     metricLabel: "MAKE IT HAPPEN",
     cards: [
-      { icon: Code2, title: "Technical & Projects", text: "Build demos, explore tools, mentor peers and help shape technical experiences." },
-      { icon: CalendarDays, title: "Events & Operations", text: "Plan timelines, coordinate venues, manage registrations and make events run smoothly." },
-      { icon: Palette, title: "Design & Creatives", text: "Create visual identities, posters, presentations and engaging digital experiences." },
-      { icon: Megaphone, title: "Media & Outreach", text: "Tell the chapter's stories, manage communications and connect with the wider community." }
+      { icon: BriefcaseBusiness, title: "Management", text: "Department leads listed on the CSI-site reference: Sudeep & Suyash. Planning, coordination and chapter operations." },
+      { icon: Code2, title: "Technical", text: "Department leads listed on the CSI-site reference: Yeswanth & Syed. Technical initiatives, projects and hands-on learning." },
+      { icon: Palette, title: "Design", text: "Department lead listed on the CSI-site reference: Janet. Visual identity, posters, creatives and digital experiences." },
+      { icon: Megaphone, title: "Social & Content", text: "Department lead listed on the CSI-site reference: Nityasri. Community storytelling, social media and outreach." }
     ],
     tags: ["Technical", "Events", "Design", "Outreach"]
   },
@@ -118,6 +121,7 @@ const modules = {
     metric: "CSI",
     metricLabel: "VIT CHENNAI",
     cards: [
+      { icon: User, title: "Yeswanth Ram", text: "Tech Lead — the CSI-site reference lists Yeswanth Ram in the technical leadership team.", link: "https://www.linkedin.com/in/yeswanth-ram-jp/", linkLabel: "View LinkedIn" },
       { icon: GraduationCap, title: "Student leadership", text: "Student leaders coordinate chapter initiatives, build teams and create opportunities for peers." },
       { icon: BookOpen, title: "Faculty & mentors", text: "Faculty guidance and industry perspectives help students learn with direction and context." },
       { icon: Users, title: "Members & volunteers", text: "The community that brings ideas to life—by participating, volunteering, building and sharing." }
