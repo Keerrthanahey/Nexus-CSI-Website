@@ -593,7 +593,7 @@ function MacDock({ openWindows, onOpen, onLaunchpad }) {
 
 function CursorGlow() {
   const pointerX = useMotionValue(-500), pointerY = useMotionValue(-500);
-  const ringX = useSpring(pointerX, { stiffness: 900, damping: 42, mass: .08 });
+  const ringX = useSpring(pointerX, { stiffness: 1800, damping: 34, mass: .025 });
   const ringY = useSpring(pointerY, { stiffness: 900, damping: 42, mass: .08 });
   const [visible,setVisible] = useState(false);
   const [hovering,setHovering] = useState(false);
@@ -691,15 +691,7 @@ function App() {
     <div className="hero-code-field" aria-hidden="true">
       {["const future = build();","0101 / CREATE / 1010","while(ideas) innovate();","<community />","git push origin dreams","AI · WEB · CLOUD · DESIGN","function makeImpact() { }","01001000 01001001","console.log('hello, world')","import { curiosity } from 'you';","// learn. build. repeat.","<open-source />"].map((item,i)=><span key={item} className={"code-float code-float-"+i}>{item}</span>)}
     </div>
-    <nav className="hero-nav" aria-label="CSI navigation">
-      <button className="hero-nav-active" onClick={()=>{setOpenWindows([]);setActive("");}}>HOME</button>
-      <button onClick={()=>openApp("about")}>ABOUT</button>
-      <button onClick={()=>openApp("events")}>EVENTS</button>
-      <button onClick={()=>openApp("departments")}>MEMBERS</button>
-      <button onClick={()=>openApp("team")}>TEAM</button>
-      <button onClick={()=>openApp("contact")}>CONTACT</button>
-    </nav>
-    <section className="mac-desktop-brand hero-stage">
+   <section className="mac-desktop-brand hero-stage">
       <div className="hero-center-lockup">
         <button className="hero-emblem-button" type="button" onClick={()=>openApp("about")} aria-label="Explore CSI VIT Chennai">
           <span className="hero-emblem-orbit orbit-a" aria-hidden="true"/>
