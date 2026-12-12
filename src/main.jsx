@@ -570,28 +570,25 @@ function MacDock({ openWindows, onOpen, onLaunchpad }) {
 }
 
 function CursorGlow() {
-  const pointerX = useMotionValue(-500);
-  const pointerY = useMotionValue(-500);
-  const x = useSpring(pointerX, { stiffness: 115, damping: 22, mass: 0.35 });
-  const y = useSpring(pointerY, { stiffness: 115, damping: 22, mass: 0.35 });
-  const [visible, setVisible] = useState(false);
-
+  const pointerX = useMotionValue(-500), pointerY = useMotionValue(-500);
+  const ringX = useSpring(pointerX, { stiffness: 180, damping: 24, mass: .22 });
+  const ringY = useSpring(pointerY, { stiffness: 180, damping: 24, mass: .22 });
+  const [visible,setVisible] = useState(false);
+  const [hovering,setHovering] = useState(false);
   useEffect(() => {
-    const move = event => {
-      pointerX.set(event.clientX);
-      pointerY.set(event.clientY);
-      setVisible(true);
-    };
-    const leave = () => setVisible(false);
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("mouseleave", leave);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("mouseleave", leave);
-    };
-  }, [pointerX, pointerY]);
-
-  return <motion.div aria-hidden="true" className={"cursor-aura" + (visible ? " is-visible" : "")} style={{ x, y }} />;
+    const move = e => { pointerX.set(e.clientX); pointerY.set(e.clientY); setVisible(true); };
+    const over = e => setHovering(Boolean(e.target.closest("a,button,input,textarea,select,[role=button]")));
+    const leave = () => { setVisible(false); setHovering(false); };
+    window.addEventListener("pointermove",move,{passive:true});
+    document.addEventListener("pointerover",over,{passive:true});
+    document.addEventListener("mouseleave",leave);
+    return () => { window.removeEventListener("pointermove",move); document.removeEventListener("pointerover",over); document.removeEventListener("mouseleave",leave); };
+  },[pointerX,pointerY]);
+  return <>
+    <motion.div aria-hidden="true" className={"cursor-ring"+(visible?" is-visible":"")+(hovering?" is-hovering":"")} style={{x:ringX,y:ringY}}/>
+    <motion.div aria-hidden="true" className={"cursor-core"+(visible?" is-visible":"")} style={{x:pointerX,y:pointerY}}/>
+    <motion.div aria-hidden="true" className={"cursor-aura"+(visible?" is-visible":"")} style={{x:ringX,y:ringY}}/>
+  </>;
 }
 
 function App() {
@@ -669,15 +666,35 @@ function App() {
       {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files","journey","gallery","nova"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}</span><span>{app.name}</span></button>;})}
     </div>
 
-    <div className="mac-desktop-brand">
-      <button className="mac-wallpaper-mark" type="button" aria-label="Open About CSI VIT Chennai" title="Explore CSI VIT Chennai" onClick={()=>openApp("about")}>
-        <span className="logo-energy-ring" aria-hidden="true"/>
-        <img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai"/>
-        <span className="logo-interaction-hint" aria-hidden="true">EXPLORE CSI <ArrowUpRight size={11}/></span>
-      </button>
-      <span>COMPUTER SOCIETY OF INDIA</span>
-      <small>VIT CHENNAI</small>
+    <div className="hero-code-field" aria-hidden="true">
+      {["const future = build();","0101 / CREATE / 1010","while(ideas) innovate();","<community />","git push origin dreams","AI · WEB · CLOUD · DESIGN","function makeImpact() { }","01001000 01001001","console.log('hello, world')","import { curiosity } from 'you';","// learn. build. repeat.","<open-source />"].map((item,i)=><span key={item} className={"code-float code-float-"+i}>{item}</span>)}
     </div>
+    <nav className="hero-nav" aria-label="CSI navigation">
+      <button className="hero-nav-active" onClick={()=>{setOpenWindows([]);setActive("");}}>HOME</button>
+      <button onClick={()=>openApp("about")}>ABOUT</button>
+      <button onClick={()=>openApp("events")}>EVENTS</button>
+      <button onClick={()=>openApp("departments")}>MEMBERS</button>
+      <button onClick={()=>openApp("team")}>TEAM</button>
+      <button onClick={()=>openApp("contact")}>CONTACT</button>
+    </nav>
+    <section className="mac-desktop-brand hero-stage">
+      <div className="hero-identity">
+        <span className="hero-identity-mark"><img src="./csi-vitc-logo.svg" alt="CSI VIT Chennai"/></span>
+        <span className="hero-identity-copy">COMPUTER SOCIETY OF INDIA <i/> VIT CHENNAI</span>
+      </div>
+      <button className="hero-wordmark" type="button" onClick={()=>openApp("about")} aria-label="Explore CSI VIT Chennai">
+        <span className="hero-wordmark-main" data-text="CSI">CSI</span>
+        <span className="hero-wordmark-campus">VIT CHENNAI</span>
+        <span className="hero-wordmark-caption">COMPUTER SOCIETY OF INDIA</span>
+      </button>
+      <p className="hero-description">Advancing computer science and information technology through<br/> innovation, excellence, and community.</p>
+      <div className="hero-actions">
+        <button className="hero-primary" onClick={()=>openApp("events")}>EXPLORE EVENTS <ArrowUpRight size={14}/></button>
+        <button className="hero-secondary" onClick={()=>openApp("join")}>JOIN THE TEAM <ArrowUpRight size={14}/></button>
+      </div>
+      <span className="hero-scroll-cue">SCROLL TO EXPLORE <i/></span>
+    </section>
+    <div className="hero-marquee" aria-hidden="true"><div>{Array.from({length:4},(_,i)=><span key={i}>INNOVATE <b>✳</b> INSPIRE <b>✳</b> DEVELOP <b>✳</b> EMPOWER <b>✳</b></span>)}</div></div>
 
     <AnimatePresence>{openWindows.filter(id=>!minimized.includes(id)).map(id=><AppWindow key={id} id={id} title={apps.find(a=>a.id===id)?.name || id} active={active===id} onClose={()=>closeApp(id)} onMinimize={()=>minimizeApp(id)} onFocus={()=>setActive(id)} onOpen={openApp}/>)}</AnimatePresence>
 
