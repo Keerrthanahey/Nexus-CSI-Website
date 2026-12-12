@@ -1349,3 +1349,79 @@
 @media(hover:none),(pointer:coarse){
   .cursor-ring,.cursor-core,.cursor-aura{display:none!important}
 }
+
+
+/* Final interaction tuning: crisp dot, near-instant ring tracking */
+.hero-nav{display:none!important}
+.cursor-ring{
+  z-index:100001!important;position:fixed!important;top:0!important;left:0!important;
+  width:36px!important;height:36px!important;margin:-18px 0 0 -18px!important;
+  border:1.5px solid rgba(255,255,255,.98)!important;border-radius:50%!important;
+  background:rgba(255,255,255,.015)!important;mix-blend-mode:normal!important;
+  box-shadow:0 0 14px rgba(255,255,255,.22),inset 0 0 8px rgba(255,255,255,.07)!important;
+  transition:opacity .12s ease,width .16s ease,height .16s ease,margin .16s ease,background .16s ease!important;
+  pointer-events:none!important;
+}
+.cursor-core{
+  display:block!important;visibility:visible!important;opacity:0;
+  z-index:100002!important;position:fixed!important;top:0!important;left:0!important;
+  width:5px!important;height:5px!important;margin:-2.5px 0 0 -2.5px!important;
+  border:0!important;border-radius:50%!important;background:#fff!important;
+  box-shadow:0 0 9px rgba(255,255,255,.95),0 0 18px rgba(150,205,255,.6)!important;
+  transform:none!important;mix-blend-mode:normal!important;pointer-events:none!important;
+  transition:opacity .1s ease!important;
+}
+.cursor-core.is-visible{opacity:1!important;visibility:visible!important}
+.cursor-ring.is-visible{opacity:1!important}
+.cursor-ring.is-hovering{
+  width:56px!important;height:56px!important;margin:-28px 0 0 -28px!important;
+  background:rgba(255,255,255,.075)!important;border-color:#fff!important;
+}
+.cursor-aura{display:none!important}
+@media(hover:none){.cursor-ring,.cursor-core{display:none!important}}
+
+/* One cohesive CSI visual language across every subsection/window */
+.app-window{
+  border-color:rgba(102,229,255,.28)!important;
+  background:rgba(7,13,25,.97)!important;
+  box-shadow:0 30px 100px rgba(0,0,0,.58),0 0 48px rgba(56,179,255,.08)!important;
+  color:#eaf4ff!important;
+}
+.window-titlebar{
+  background:linear-gradient(180deg,rgba(18,34,54,.96),rgba(12,24,41,.94))!important;
+  border-bottom:1px solid rgba(102,229,255,.16)!important;
+}
+.window-body{
+  background-color:#081321!important;color:#eaf4ff!important;
+  scrollbar-color:rgba(102,229,255,.3) rgba(5,12,22,.6);
+}
+.module-content,.contact-panel,.terminal-content,
+.join-portal,.gallery-content,.resource-content,.journey-content,
+.nova-content,.team-content,.events-content,.members-content{
+  color:#eaf4ff!important;
+  background-color:#081321!important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(46,155,210,.13),transparent 42%),
+    radial-gradient(ellipse at 94% 100%,rgba(112,91,220,.10),transparent 44%),
+    linear-gradient(rgba(102,229,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(102,229,255,.025) 1px,transparent 1px)!important;
+  background-size:auto,auto,28px 28px,28px 28px!important;
+}
+.app-window h1,.app-window h2,.app-window h3,.app-window h4{color:#eff8ff!important}
+.app-window p,.app-window .muted,.app-window .section-description{color:#91a9c2!important}
+.app-window button:not(.control),.app-window a{
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.app-window button:not(.control):hover,.app-window a:hover{
+  border-color:rgba(102,229,255,.42);
+}
+.app-window .info-card,.app-window .gallery-card,.app-window .resource-card,
+.app-window .journey-item,.app-window .team-card,.app-window .event-card{
+  background:linear-gradient(145deg,rgba(17,36,57,.88),rgba(8,21,37,.92))!important;
+  border-color:rgba(102,229,255,.17)!important;
+  color:#eaf4ff!important;
+}
+.app-window input,.app-window textarea,.app-window select{
+  color:#eaf4ff!important;background:rgba(5,14,26,.82)!important;
+  border-color:rgba(102,229,255,.22)!important;
+}
