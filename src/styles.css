@@ -1431,3 +1431,80 @@
 .cursor-core.is-visible{opacity:1!important;visibility:visible!important;}
 .cursor-ring.is-visible{opacity:1!important;visibility:visible!important;}
 .cursor-core{transform-origin:center!important;}
+
+
+/* Reference cursor: a crisp white point surrounded by a soft, compact glow. */
+.desktop:before{
+  background:radial-gradient(105px circle at var(--pointer-x,50%) var(--pointer-y,45%),rgba(205,225,255,.10),transparent 74%)!important;
+  transition:none!important;
+}
+.desktop:after{
+  background:radial-gradient(170px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(160,195,255,.045),transparent 76%)!important;
+}
+.cursor-ring{display:none!important}
+.cursor-aura{
+  display:block!important;position:fixed!important;left:0!important;top:0!important;
+  width:74px!important;height:74px!important;margin:-37px 0 0 -37px!important;
+  z-index:99998!important;pointer-events:none!important;border-radius:50%!important;
+  opacity:0!important;filter:blur(1px)!important;mix-blend-mode:screen!important;
+  background:radial-gradient(circle,rgba(255,255,255,.24) 0%,rgba(205,222,255,.18) 13%,rgba(155,185,255,.10) 34%,rgba(128,156,255,.035) 56%,transparent 74%)!important;
+  transition:opacity .12s ease!important;
+}
+.cursor-aura.is-visible{opacity:1!important}
+.cursor-core{
+  display:block!important;position:fixed!important;left:0!important;top:0!important;
+  width:4px!important;height:4px!important;margin:-2px 0 0 -2px!important;
+  z-index:100002!important;border:0!important;border-radius:50%!important;
+  background:#fff!important;opacity:0!important;visibility:visible!important;
+  box-shadow:0 0 4px 1px rgba(255,255,255,.95),0 0 12px 3px rgba(210,225,255,.72)!important;
+  pointer-events:none!important;mix-blend-mode:screen!important;transition:opacity .1s ease!important;
+}
+.cursor-core.is-visible{opacity:1!important}
+@media(hover:none),(pointer:coarse){.cursor-aura,.cursor-core{display:none!important}}
+
+/* macOS Calendar popover anchored below the right side of the menu bar. */
+.mac-clock{
+  display:inline-flex!important;align-items:center;gap:8px;padding:5px 9px!important;
+  border:1px solid transparent!important;border-radius:7px!important;
+  color:rgba(245,248,255,.88)!important;background:transparent!important;
+  font:500 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  white-space:nowrap;cursor:none!important;transition:background .18s ease,border-color .18s ease!important;
+}
+.mac-clock:hover,.mac-clock.active{
+  background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.12)!important;
+}
+.mac-clock svg{opacity:.72}
+.mac-calendar-popover{
+  position:absolute;top:43px;right:12px;z-index:120!important;width:320px;
+  padding:14px;border:1px solid rgba(255,255,255,.17);border-radius:15px;
+  color:#f5f7ff;background:linear-gradient(145deg,rgba(30,34,48,.97),rgba(15,18,29,.97));
+  box-shadow:0 22px 70px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter:blur(32px) saturate(1.5);-webkit-backdrop-filter:blur(32px) saturate(1.5);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.calendar-topline{display:flex;align-items:center;gap:8px;color:rgba(225,232,249,.56);font-size:9px;font-weight:700;letter-spacing:.16em}
+.calendar-app-dot{width:7px;height:7px;border-radius:50%;background:#72a9ff;box-shadow:0 0 12px #72a9ff}
+.calendar-topline button{margin-left:auto;width:23px;height:23px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:18px;line-height:1}
+.calendar-heading{display:flex;align-items:center;justify-content:space-between;margin:15px 0 12px}
+.calendar-heading>div:first-child{display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center}
+.calendar-heading small{grid-column:1/-1;color:#94a2ba;font-size:9px;letter-spacing:.14em}
+.calendar-heading strong{font-size:16px}
+.calendar-heading b{font-size:30px;line-height:1;font-weight:650}
+.calendar-month-controls{display:flex;align-items:center;gap:9px}
+.calendar-month-controls strong{font-size:12px;min-width:112px;text-align:center}
+.calendar-month-controls button{width:25px;height:25px;border:1px solid rgba(255,255,255,.1);border-radius:7px;background:rgba(255,255,255,.06);color:#eaf0ff;font-size:20px;line-height:1}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calendar-weekday{padding:5px 0;color:#8492aa;font-size:10px;font-weight:600}
+.calendar-grid button{height:31px;border:1px solid transparent;border-radius:8px;background:transparent;color:#e8edfa;font-size:11px}
+.calendar-grid button:hover{background:rgba(255,255,255,.1)}
+.calendar-grid button.today{border-color:rgba(128,174,255,.62);color:#a9caff}
+.calendar-grid button.selected{background:#78aaff;color:#101725;font-weight:750;box-shadow:0 3px 12px rgba(93,150,255,.3)}
+.calendar-agenda{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:10px;background:rgba(255,255,255,.045)}
+.calendar-agenda-date{color:#a9caff;font-size:10px;font-weight:650}
+.calendar-agenda strong{font-size:12px;font-weight:600}
+.calendar-agenda small{color:#8794aa;font-size:10px}
+.calendar-today{width:100%;margin-top:10px;padding:7px;border:1px solid rgba(137,177,255,.25);border-radius:8px;background:rgba(112,160,255,.12);color:#c8dcff;font-size:11px}
+@media(max-width:520px){
+  .mac-calendar-popover{right:7px;width:min(320px,calc(100vw - 14px))}
+  .mac-clock{font-size:9px!important;padding:5px 4px!important}
+}
