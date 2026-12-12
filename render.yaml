@@ -20,5 +20,7 @@ services:
         value: https://keerrthanahey.github.io
       - key: RESEND_API_KEY
         sync: false
+      - key: RESEND_TEST_EMAIL
+        sync: false
       - key: EMAIL_FROM
         sync: false
