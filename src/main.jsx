@@ -199,7 +199,7 @@ function TypewriterText({ text, highlight, speed = 24, delay = 180, className = 
   }, [fullText, speed, delay]);
   return <span className={"typing-text " + className} aria-label={fullText}>
     <span aria-hidden="true">{shown}</span>{highlight && shown.length === fullText.length ? <> <em>{highlight}</em></> : null}
-    <i className="typing-caret" aria-hidden="true"/>
+    {shown.length < fullText.length && <i className="typing-caret" aria-hidden="true"/>}
   </span>;
 }
 
@@ -593,8 +593,8 @@ function MacDock({ openWindows, onOpen, onLaunchpad }) {
 
 function CursorGlow() {
   const pointerX = useMotionValue(-500), pointerY = useMotionValue(-500);
-  const ringX = useSpring(pointerX, { stiffness: 1800, damping: 34, mass: .025 });
-  const ringY = useSpring(pointerY, { stiffness: 900, damping: 42, mass: .08 });
+  const ringX = useSpring(pointerX, { stiffness: 2600, damping: 40, mass: .015 });
+  const ringY = useSpring(pointerY, { stiffness: 2600, damping: 40, mass: .015 });
   const [visible,setVisible] = useState(false);
   const [hovering,setHovering] = useState(false);
   useEffect(() => {
