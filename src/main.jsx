@@ -593,24 +593,51 @@ function MacDock({ openWindows, onOpen, onLaunchpad }) {
 
 function CursorGlow() {
   const pointerX = useMotionValue(-500), pointerY = useMotionValue(-500);
-  const ringX = useSpring(pointerX, { stiffness: 2600, damping: 40, mass: .015 });
-  const ringY = useSpring(pointerY, { stiffness: 2600, damping: 40, mass: .015 });
+  const glowX = useSpring(pointerX, { stiffness: 1100, damping: 38, mass: .035 });
+  const glowY = useSpring(pointerY, { stiffness: 1100, damping: 38, mass: .035 });
   const [visible,setVisible] = useState(false);
-  const [hovering,setHovering] = useState(false);
   useEffect(() => {
     const move = e => { pointerX.set(e.clientX); pointerY.set(e.clientY); setVisible(true); };
-    const over = e => setHovering(Boolean(e.target.closest("a,button,input,textarea,select,[role=button]")));
-    const leave = () => { setVisible(false); setHovering(false); };
+    const leave = () => setVisible(false);
     window.addEventListener("pointermove",move,{passive:true});
-    document.addEventListener("pointerover",over,{passive:true});
     document.addEventListener("mouseleave",leave);
-    return () => { window.removeEventListener("pointermove",move); document.removeEventListener("pointerover",over); document.removeEventListener("mouseleave",leave); };
+    return () => { window.removeEventListener("pointermove",move); document.removeEventListener("mouseleave",leave); };
   },[pointerX,pointerY]);
   return <>
-    <motion.div aria-hidden="true" className={"cursor-ring"+(visible?" is-visible":"")+(hovering?" is-hovering":"")} style={{x:ringX,y:ringY}}/>
+    <motion.div aria-hidden="true" className={"cursor-aura"+(visible?" is-visible":"")} style={{x:glowX,y:glowY}}/>
     <motion.div aria-hidden="true" className={"cursor-core"+(visible?" is-visible":"")} style={{x:pointerX,y:pointerY}}/>
-    <motion.div aria-hidden="true" className={"cursor-aura"+(visible?" is-visible":"")} style={{x:ringX,y:ringY}}/>
   </>;
+}
+
+function MacCalendar({ onClose }) {
+  const [month,setMonth] = useState(() => new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  const [selected,setSelected] = useState(() => new Date());
+  const today = new Date();
+  const firstDay = new Date(month.getFullYear(),month.getMonth(),1).getDay();
+  const daysInMonth = new Date(month.getFullYear(),month.getMonth()+1,0).getDate();
+  const cells = [...Array(firstDay).fill(null),...Array.from({length:daysInMonth},(_,i)=>i+1)];
+  const monthLabel = new Intl.DateTimeFormat([], {month:"long",year:"numeric"}).format(month);
+  const selectedLabel = new Intl.DateTimeFormat([], {weekday:"long",month:"long",day:"numeric"}).format(selected);
+  const sameDay = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  const shiftMonth = amount => setMonth(new Date(month.getFullYear(),month.getMonth()+amount,1));
+  const panelRef = useRef(null);
+  useEffect(() => {
+    const outside = e => { if(panelRef.current && !panelRef.current.contains(e.target)) onClose(); };
+    const escape = e => { if(e.key==="Escape") onClose(); };
+    document.addEventListener("pointerdown",outside);
+    document.addEventListener("keydown",escape);
+    return () => { document.removeEventListener("pointerdown",outside); document.removeEventListener("keydown",escape); };
+  },[onClose]);
+  return <motion.section ref={panelRef} className="mac-calendar-popover" initial={{opacity:0,y:-8,scale:.97}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-8,scale:.97}} aria-label="Calendar">
+    <div className="calendar-topline"><span className="calendar-app-dot"/><span>CALENDAR</span><button onClick={onClose} aria-label="Close calendar">×</button></div>
+    <div className="calendar-heading"><div><small>DATE</small><strong>{new Intl.DateTimeFormat([], {weekday:"short"}).format(selected)}</strong><b>{selected.getDate()}</b></div><div className="calendar-month-controls"><button onClick={()=>shiftMonth(-1)} aria-label="Previous month">‹</button><strong>{monthLabel}</strong><button onClick={()=>shiftMonth(1)} aria-label="Next month">›</button></div></div>
+    <div className="calendar-grid">
+      {["S","M","T","W","T","F","S"].map((d,i)=><span className="calendar-weekday" key={i}>{d}</span>)}
+      {cells.map((day,i)=>day===null?<span key={"blank-"+i}/>:<button key={day} className={(sameDay(selected,new Date(month.getFullYear(),month.getMonth(),day))?"selected ":"")+(sameDay(today,new Date(month.getFullYear(),month.getMonth(),day))?"today":"")} onClick={()=>setSelected(new Date(month.getFullYear(),month.getMonth(),day))}>{day}</button>)}
+    </div>
+    <div className="calendar-agenda"><span className="calendar-agenda-date">{selectedLabel}</span><strong>No events scheduled</strong><small>Your day is clear.</small></div>
+    <button className="calendar-today" onClick={()=>{setSelected(today);setMonth(new Date(today.getFullYear(),today.getMonth(),1));}}>Go to Today</button>
+  </motion.section>;
 }
 
 function App() {
@@ -621,6 +648,7 @@ function App() {
   const [clock, setClock] = useState("");
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
 
   useEffect(() => {
     const update = () => setClock(new Intl.DateTimeFormat([], {hour:"2-digit",minute:"2-digit"}).format(new Date()));
@@ -644,6 +672,7 @@ function App() {
       if (event.key === "Escape") {
         setLaunchOpen(false);
         setSearchOpen(false);
+        setCalendarOpen(false);
       }
     };
     window.addEventListener("keydown", handleDesktopKeys);
@@ -680,7 +709,7 @@ function App() {
         <span className="mac-status"><Wifi size={14}/></span>
         <span className="mac-status"><Battery size={16}/></span>
         <button className="mac-status" onClick={()=>setSearchOpen(v=>!v)} aria-label="Search"><Search size={15}/></button>
-        <span className="mac-clock">{new Intl.DateTimeFormat([], {weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())}</span>
+        <button className={"mac-clock"+(calendarOpen?" active":"")} onClick={()=>setCalendarOpen(v=>!v)} aria-label="Open calendar" aria-expanded={calendarOpen}>{new Intl.DateTimeFormat([], {weekday:"short",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}).format(new Date())}<CalendarDays size={13}/></button>
       </div>
     </header>
 
