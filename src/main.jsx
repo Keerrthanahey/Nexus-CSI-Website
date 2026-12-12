@@ -713,6 +713,8 @@ function App() {
       </div>
     </header>
 
+    <AnimatePresence>{calendarOpen && <MacCalendar onClose={()=>setCalendarOpen(false)}/>}</AnimatePresence>
+
     <div className="mac-desktop-icons">
       {apps.filter(app=>["about","domains","projects","events","departments","team","join","contact","files","journey","gallery","nova"].includes(app.id)).map(app=>{const Icon=app.icon;return <button key={app.id} className="mac-desktop-icon" onDoubleClick={()=>openApp(app.id)} onClick={e=>e.currentTarget.classList.toggle("selected")}><span className={"mac-file-icon "+app.color}>{iconSources[app.id] ? <img src={iconSources[app.id]} alt="" draggable="false"/> : <Icon size={25}/>}</span><span>{app.name}</span></button>;})}
     </div>
@@ -731,10 +733,6 @@ function App() {
         <div className="hero-center-title">COMPUTER SOCIETY <span>OF INDIA</span></div>
         <div className="hero-center-campus">VIT CHENNAI</div>
         <p className="hero-description">A community to learn, build, innovate and shape what's next.</p>
-        <div className="hero-actions">
-          <button className="hero-primary" onClick={()=>openApp("events")}>EXPLORE EVENTS <ArrowUpRight size={14}/></button>
-          <button className="hero-secondary" onClick={()=>openApp("join")}>JOIN THE TEAM <ArrowUpRight size={14}/></button>
-        </div>
       </div>
     </section>
 
